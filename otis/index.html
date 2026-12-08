@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>Otis ONE View · Shagun Gupta</title>
+<meta name="claude:search" content="A long-form design case study about redesigning the mobile app elevator mechanics use to fix lifts remotely, told as a lift ride floor by floor. Service blueprint, research, before and after phone screens and outcomes on a paper ground with an electric blue accent.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Layout: a single journey down the page. Question-led stops, heading left / story right,
+   thin rules and a vertical thread joining stops. Paper ground, one electric-blue accent. */
+:root{
+  --paper:#F6F4EF;
+  --paper-2:#EFECE5;
+  --ink:#141413;
+  --muted:#76736C;
+  --rule:#DFDBD2;
+  --blue:#1C1CE6;
+  --blue-deep:#0E0E8C;
+  --on-blue:#FFFFFF;
+  --on-blue-soft:#B9B9FF;
+  --flag-bg:#FFF1A8;
+  --flag-ink:#5A4A00;
+  --bad:#B4432F;
+  --good:#1C1CE6;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:600px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;text-wrap:balance;margin:0}
+p{margin:0}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:60ch;color:#3b3a36}
+.prose strong{color:var(--ink);font-weight:500}
+.hl{background:linear-gradient(transparent 55%,rgba(28,28,230,.18) 55%);color:var(--blue);font-weight:500;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.quiet{color:var(--muted)}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.wins > div{padding:18px 20px 18px 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--rule)}
+.wins > div:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+.wins .w-big{font-family:var(--display);font-weight:500;font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;line-height:1;color:var(--blue)}
+.wins p{font-size:15.5px;color:#3b3a36;line-height:1.4}
+@media (max-width:520px){.wins{grid-template-columns:1fr}.wins > div:nth-child(even){padding-left:0;border-left:0}}
+.stat{display:flex;align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.stat-num{font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,112px);line-height:.9;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat p{flex:1 1 220px;min-width:0;font-size:17px;color:#3b3a36}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.points li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.points .pn{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--blue);width:22px;height:22px;display:grid;place-items:center;margin-top:3px}
+
+/* draft flags */
+.flag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--flag-bg);color:var(--flag-ink);padding:1px 6px;border-radius:3px;white-space:normal;text-transform:uppercase}
+body.clean .flag,body.clean .draftnote{display:none}
+.draftnote{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--flag-bg);color:var(--flag-ink);padding:12px 14px;border-radius:4px;max-width:70ch}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:-.01em}
+.dot{width:6px;height:6px;background:var(--blue);display:inline-block}
+.top .crumbs{color:var(--muted)}
+.toggle{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--rule);color:var(--ink);padding:7px 10px;border-radius:3px;cursor:pointer}
+.toggle:hover{border-color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--blue);width:0}
+@media (max-width:640px){.top .crumbs{display:none}}
+
+/* hero */
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:0}
+.hero-main{padding-block:88px 72px;padding-right:48px;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(44px,6.6vw,86px);line-height:.98;letter-spacing:-.04em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--blue)}
+.hero .lede{font-size:20px;max-width:46ch;color:#3b3a36}
+.hero-meta{border-left:1px solid var(--rule);padding:88px 0 40px 24px;display:flex;flex-direction:column;gap:22px}
+.hero-meta dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.hero-meta dt{color:var(--muted);margin-bottom:4px}
+.hero-meta dd{margin:0;font-family:var(--display);font-size:15px;line-height:1.35}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:15px;padding:6px 12px;align-self:flex-start}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-main{padding:56px 0 32px}
+  .hero-meta{border-left:0;border-top:1px solid var(--rule);padding:24px 0 40px}
+  .hero-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+}
+
+/* journey index */
+.index{border-bottom:1px solid var(--rule)}
+.index ol{list-style:none;margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}
+.index a{display:flex;gap:12px;text-decoration:none;align-items:baseline;font-family:var(--display);font-size:15px;line-height:1.3}
+.index a span{color:var(--muted);flex:none}
+.index a:hover{color:var(--blue)}
+@media (max-width:860px){.index ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.index ol{grid-template-columns:1fr}}
+
+/* stops */
+.stop{position:relative;padding-block:96px}
+.stop + .stop{border-top:1px solid var(--rule)}
+.stop::before{content:"";position:absolute;top:0;height:56px;left:max(24px,calc((100% - var(--wrap))/2 + 24px));width:1px;background:var(--rule)}
+.stop:first-of-type::before{display:none}
+.stop-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.stop-head{display:flex;flex-direction:column;gap:18px}
+.stop-head .mono{color:var(--muted);display:flex;align-items:center;gap:10px}
+.stop-head .mono .dot{background:var(--blue)}
+.stop h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
+.stop-body{display:flex;flex-direction:column;gap:36px;min-width:0}
+@media (max-width:860px){.stop{padding-block:64px}.stop-grid{grid-template-columns:1fr;gap:28px}}
+
+/* explainer trio */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.trio > div{padding:20px 20px 4px 0;display:flex;flex-direction:column;gap:8px}
+.trio > div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.trio .n{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--rule);width:22px;height:22px;display:grid;place-items:center}
+.trio h3{font-size:17px;letter-spacing:-.01em}
+.trio p{font-size:15.5px;color:var(--muted);line-height:1.45}
+.trio .arrow{color:var(--blue)}
+@media (max-width:640px){.trio{grid-template-columns:1fr}.trio > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.trio>div{padding:16px 0}}
+
+/* pull quote */
+.quote{border-left:2px solid var(--blue);padding:4px 0 4px 20px;font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.02em;max-width:30ch}
+.quote cite{display:block;font-style:normal;margin-top:12px;color:var(--muted)}
+
+/* role */
+.role h2{display:flex;align-items:center;gap:14px}
+.role h2 .sq{width:14px;height:14px;background:var(--blue);flex:none}
+
+/* blueprint */
+.bp-wrap{margin-top:56px}
+.bp-caption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;color:var(--muted)}
+.bp-scroll{overflow-x:auto;border:1px solid var(--rule);background:#FBFAF7}
+.bp{display:grid;grid-template-columns:150px repeat(7,minmax(148px,1fr));min-width:1180px;font-family:var(--display);font-size:13.5px;line-height:1.35}
+.bp > div{padding:12px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.bp > div:nth-child(8n){border-right:0}
+.bp .lane{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.bp .stage{font-weight:600;font-size:14px;background:var(--paper)}
+.bp .stage small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.bp .line{grid-column:1 / -1;padding:3px 12px;border-right:0;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--muted);background:transparent}
+.bp .pain{color:#8E2F1F;font-weight:500;background:rgba(180,67,47,.09);box-shadow:inset 3px 0 0 var(--bad)}
+.bp .pain::before{content:"✕";display:block;width:18px;height:18px;margin-bottom:6px;border-radius:50%;background:var(--bad);color:#fff;font-family:var(--mono);font-size:10px;line-height:18px;text-align:center}
+.bp .lane.lane-pain{color:#fff;background:var(--bad);font-weight:500}
+.bp .none.none-pain{background:rgba(180,67,47,.04)}
+.bp .fix{color:var(--blue);background:rgba(28,28,230,.05)}
+.bp .fix::before{content:"→ ";font-family:var(--mono)}
+.bp .none{color:var(--rule)}
+.bp-note{margin-top:14px;font-size:15.5px;color:var(--muted);max-width:70ch}
+
+/* decisions */
+.decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-top:32px;border-top:1px solid var(--rule)}
+.decision:first-child{border-top:0;padding-top:0}
+.decision h3{font-size:24px;line-height:1.15;grid-column:1 / -1}
+.decision .copy{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px;max-width:62ch;color:#3b3a36}
+.decision .copy b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.shot{display:flex;flex-direction:column;gap:10px;min-width:0}
+.shot .label{color:var(--muted)}
+.frame{background:var(--paper-2);padding:20px;display:grid;place-items:center;aspect-ratio:4/5;max-width:100%;overflow:hidden}
+.frame img{max-height:100%;width:auto;max-width:78%;border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px -16px rgba(0,0,0,.35);display:block}
+.frame.ph{border:1px dashed var(--muted);background:transparent;text-align:center;padding:28px}
+.frame.ph p{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted);max-width:26ch}
+.frame.ph .phone{width:44%;aspect-ratio:9/19;border:1px solid var(--muted);border-radius:18px;margin-bottom:16px}
+.frame.ph > div{display:flex;flex-direction:column;align-items:center}
+@media (max-width:640px){.decision{grid-template-columns:1fr}}
+.decision .copy p.impact{margin-top:0;padding:0;font-family:var(--display);font-size:clamp(20px,2.2vw,24px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.decision .copy p.impact b{color:var(--blue);margin-bottom:8px}
+.decision .copy p.impact b::before{content:"";display:inline-block;width:7px;height:7px;background:var(--blue);margin-right:8px;vertical-align:1px}
+.explore{grid-column:1 / -1;border-top:1px dashed var(--rule);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.explore-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.explore figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.explore .ef{background:var(--paper-2);padding:14px;aspect-ratio:3/5;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.explore img{width:100%;height:auto;border-radius:10px;box-shadow:0 10px 24px -16px rgba(0,0,0,.4);display:block}
+.explore figcaption{font-size:14px;color:var(--muted);line-height:1.35}
+.explore-row.steps6{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.steps6 .ef{padding:8px;aspect-ratio:9/16}
+.steps6 img{border-radius:6px}
+.explore figcaption b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--blue);margin-right:4px}
+@media (max-width:820px){.explore-row.steps6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.explore-row{grid-template-columns:1fr 1fr}.explore-row:not(.steps6) figure:last-child{display:none}.explore-row.steps6{grid-template-columns:1fr 1fr}}
+
+/* principles strip */
+.rows{border-top:1px solid var(--rule)}
+.rows > div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.rows h3{font-size:17px;letter-spacing:-.01em}
+.rows p{font-size:16px;color:var(--muted)}
+.rows .from{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+@media (max-width:560px){.rows > div{grid-template-columns:1fr;gap:4px}}
+.insights{margin-top:8px;border:1px solid var(--ink);background:#fff}
+.insights-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--ink);color:var(--paper)}
+.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.insight{padding:18px 16px 20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.insight:nth-child(2n){border-right:0}
+.insight:nth-last-child(-n+2){border-bottom:0}
+.insight .src{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.insight h3{font-family:var(--display);font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.insight .so{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-size:15.5px;color:var(--blue)}
+.insight .so::before{content:"→ ";font-family:var(--mono)}
+@media (max-width:560px){.insights-grid{grid-template-columns:1fr}.insight{border-right:0}.insight:nth-last-child(2){border-bottom:1px solid var(--rule)}}
+
+/* outcomes */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.nums > div{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:8px}
+.nums > div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.nums .big{white-space:nowrap;font-family:var(--display);font-size:clamp(34px,3.6vw,48px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.nums p{font-size:15.5px;color:#3b3a36}
+.nums .how{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em}
+@media (max-width:760px){.nums{grid-template-columns:1fr}.nums>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* blue band */
+.band{background:var(--blue);color:var(--on-blue);padding-block:96px}
+.band .mono{color:var(--on-blue-soft)}
+.band h2{font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.04em;max-width:14ch}
+.band h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+.band-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:64px}
+.lesson{display:flex;flex-direction:column;gap:10px}
+.lesson .glyph{width:56px;height:56px;margin-bottom:10px}
+.lesson h3{font-size:20px;letter-spacing:-.015em}
+.lesson p{font-family:var(--display);font-size:16px;line-height:1.45;color:var(--on-blue-soft)}
+.band .flag{background:var(--on-blue);color:var(--blue)}
+.band-grid.band-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 56px;margin-top:88px}
+.band-4 .lesson{border-top:1px solid rgba(255,255,255,.35);padding-top:32px;gap:14px}
+.band-4 .lesson p{line-height:1.55}
+@media (max-width:1080px){.band-grid.band-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.band{padding-block:64px}.band-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.band-grid,.band-grid.band-4{grid-template-columns:1fr}}
+
+/* closing */
+.closing{padding-block:96px 120px}
+.closing .big-line{font-family:var(--display);font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.03em;max-width:22ch}
+.closing .big-line em{font-family:var(--serif);font-style:italic;color:var(--blue)}
+footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* illustrations: ink line, paper fills, one blue */
+.il{width:100%;height:auto;display:block;overflow:visible}
+.il .k{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.il .p{fill:var(--paper-2)}.il .w{fill:#fff}.il .t{fill:#E3E3FA}.il .b{fill:var(--blue)}.il .bd{fill:var(--blue-deep)}.il .ink{fill:var(--ink)}
+.il .steel{fill:#ECEAE4}.il .door{fill:#E3E3FA}.il .tb{fill:var(--on-blue-soft)}
+.il .wall{fill:#EFECE5}.il .wall2{fill:#E7E3DA}
+.il .lvl{fill:none;stroke:#C9C4B8;stroke-dasharray:3 4;stroke-width:1}
+.il .fl{font-family:var(--mono);font-size:9px;fill:var(--muted)}
+.il .rail{stroke:#B9B4A8;stroke-width:2}
+.il .rope{stroke:var(--ink);stroke-width:1.2}
+.il .wline{stroke:rgba(255,255,255,.45);stroke-width:1}
+.il .pulse{fill:none;stroke:var(--blue);stroke-width:1.4}
+.il .lead{stroke:var(--ink);stroke-width:.8}
+.il .lb{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;fill:var(--ink)}
+.il .lbw{font-family:var(--mono);font-size:9px;letter-spacing:.06em;fill:#fff}
+.il .dash{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4}
+.il .spin{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:6 6;animation:il-dash 3s linear infinite}
+.il .cable{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 5;animation:il-dash 1.5s linear infinite}
+.il .route{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-dasharray:2 7;stroke-linecap:round;animation:il-dash 2s linear infinite}
+.il .beat{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:120;animation:il-beat 2.4s linear infinite}
+.il .alert,.il .alertbg,.il .led{fill:var(--bad)}
+.il .strip{stroke:#fff;stroke-width:2.5}
+.il .kw{stroke:var(--ink);stroke-width:1}
+.il .brim{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.il .screen{fill:var(--on-blue-soft)}
+.il .disp{font-family:var(--mono);font-size:12px;fill:#fff}
+.il .arr{fill:var(--on-blue-soft)}
+.il .wire{fill:none;stroke:var(--on-blue-soft);stroke-width:1.4}
+.il .arc{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round}
+.il .tick{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes il-dash{to{stroke-dashoffset:-36}}
+@keyframes il-beat{from{stroke-dashoffset:120}to{stroke-dashoffset:-120}}
+
+/* lift doorway frame around each illustration */
+.illo{margin:20px 0 0;max-width:420px}
+.illo.tall{max-width:400px}
+.illo-stage{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--rule)}
+.illo-cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted)}
+.door{display:none}
+.js .door{display:block;position:absolute;top:0;bottom:0;width:50%;z-index:2;background:repeating-linear-gradient(90deg,#ECE9E2 0 2px,#F2EFE9 2px 7px);transition:transform 1.15s cubic-bezier(.7,0,.2,1) .1s}
+.js .door.l{left:0;border-right:1px solid #CFCAC0}
+.js .door.r{right:0;border-left:1px solid #CFCAC0}
+.js .door::after{content:"";position:absolute;top:50%;width:3px;height:44px;margin-top:-22px;background:#CFCAC0}
+.js .door.l::after{right:10px}.js .door.r::after{left:10px}
+.js .illo.open .door.l{transform:translateX(-101%)}
+.js .illo.open .door.r{transform:translateX(101%)}
+
+/* lobby doors on first load */
+.lobby{display:none}
+.js .lobby{display:block;position:fixed;inset:0;z-index:50;pointer-events:none}
+.lobby .door{display:block;position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#ECE9E2 0 2px,#F2EFE9 2px 9px);transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.lobby .door.l{left:0;border-right:1px solid #CFCAC0}
+.lobby .door.r{right:0;border-left:1px solid #CFCAC0}
+.lobby .lobby-disp{position:absolute;z-index:3!important;top:calc(env(safe-area-inset-top,0px) + 28px);left:50%;transform:translateX(-50%);z-index:2;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.12em;padding:8px 14px;display:flex;gap:10px;align-items:center;transition:opacity .4s}
+.lobby .lobby-disp b{color:var(--on-blue-soft);font-weight:400}
+.lobby.open .door.l{transform:translateX(-101%)}
+.lobby.open .door.r{transform:translateX(101%)}
+.lobby.open .lobby-disp{opacity:0}
+.lobby.gone{display:none}
+
+/* floor panel */
+.lift-panel{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid var(--rule);padding:10px 8px;box-shadow:0 1px 0 rgba(20,20,19,.04)}
+.lp-display{background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.08em;width:44px;height:30px;display:flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.lp-arrow{color:var(--on-blue-soft);font-size:9px;transition:transform .3s}
+.lp-arrow.down{transform:rotate(180deg)}
+.lift-panel ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lift-panel ol button{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);font-family:var(--mono);font-size:10.5px;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,box-shadow .2s}
+.lift-panel ol button:hover{border-color:var(--ink)}
+.lift-panel ol button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 3px rgba(28,28,230,.18)}
+.lp-sound{width:30px;height:30px;border:1px solid var(--rule);background:#fff;border-radius:3px;display:grid;place-items:center;cursor:pointer;color:var(--muted);padding:0}
+.lp-sound:hover{border-color:var(--ink);color:var(--ink)}
+.lp-sound[aria-pressed="true"]{color:var(--blue);border-color:var(--blue)}
+.lp-sound svg{width:16px;height:16px}
+.lp-sound .on{display:none}.lp-sound[aria-pressed="true"] .on{display:inline}.lp-sound[aria-pressed="true"] .off{display:none}
+.lp-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+@media (max-width:1359px){
+  .lift-panel{top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px));transform:none;flex-direction:row;padding:6px}
+  .lift-panel ol,.lp-label{display:none}
+}
+.ride-hint{color:var(--muted);display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.ride-hint .dot{flex:none;margin-top:6px}
+.ride-hint .dot{background:var(--blue)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .door,.lobby{display:none!important}
+  .il *{animation:none!important}
+}
+
+/* readability pass: more air, darker text, clearer emphasis */
+:root{--muted:#625F58;--body-ink:#272622}
+body{font-size:19px;line-height:1.65}
+.prose{gap:20px;max-width:62ch;color:var(--body-ink)}
+.prose strong{font-weight:600;color:var(--ink)}
+.hl{background:linear-gradient(transparent 52%,rgba(28,28,230,.16) 52%);font-weight:600}
+.stop{padding-block:136px}
+.stop-grid{column-gap:80px}
+.stop-head{gap:22px}
+.stop-body{gap:56px}
+.trio > div{padding-top:24px;gap:10px}
+.trio p,.nums p,.wins p,.bp-note{font-size:16.5px;line-height:1.5}
+.trio p{color:#4A4842}
+.points li{padding:18px 0}
+.points p{font-size:18px}
+.quote{margin-block:8px}
+.decision{gap:36px;padding-top:72px}
+.decision + .decision{margin-top:24px}
+.decision h3{font-size:clamp(24px,2.6vw,30px)}
+.decision .copy{gap:20px;color:var(--body-ink)}
+.rows > div{padding:22px 0}
+.rows p{color:#4A4842;font-size:16.5px}
+.insight .so{font-size:16.5px}
+.nums > div{padding-block:28px}
+.closing{padding-block:136px 160px}
+.closing .prose{margin-top:28px}
+@media (max-width:860px){.stop{padding-block:88px}.stop-grid{gap:36px}.stop-body{gap:44px}.decision{padding-top:56px}}
+@media (max-width:600px){body{font-size:18px}.stop{padding-block:72px}}
+
+/* blueprint v2: a journey track over lanes of cards */
+.bp-wrap{margin-top:72px}
+.bp-caption{align-items:center;margin-bottom:18px}
+.bp-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bp-legend > span{white-space:nowrap}
+.bp-legend .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:8px}
+.lg-front{background:#fff;border:1px solid var(--ink)}.lg-back{background:var(--paper-2);border:1px dashed #9E998E}.lg-pain{background:var(--bad)}.lg-fix{background:var(--blue)}
+.bp-scroll{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.bp{gap:10px 12px;padding:22px;min-width:1340px;grid-template-columns:132px repeat(7,minmax(160px,1fr));font-size:14px;line-height:1.4}
+.bp > div{border:0!important;padding:14px;border-radius:6px}
+.bp .lane{position:sticky;left:-22px;z-index:1;background:#fff;box-shadow:-22px 0 0 #fff;padding:14px 8px 14px 0;color:var(--ink);font-size:10.5px;line-height:1.4}
+.bp .lane small{display:block;font-size:9.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.08em}
+.bp .lane.lane-pain{background:#fff;color:var(--bad)}
+.bp .lane-fixrow{color:var(--blue)}
+.bp .stage{position:relative;background:var(--ink);color:#fff;font-size:15px;padding:12px 14px 14px;border-radius:6px;line-height:1.25}
+.bp .stage small{margin:0 0 10px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:10.5px;display:grid;place-items:center;letter-spacing:0}
+.bp .stage small.wide{width:auto;padding:0 9px;border-radius:999px;white-space:nowrap}
+.bp .stage:not(:nth-child(8))::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:2px;background:var(--blue)}
+.bp .c-mech{position:relative;background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.bp .c-mech:not(:nth-child(8n))::after{content:"→";position:absolute;right:-12px;top:14px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.bp .c-app{background:#E3E3FA;color:var(--ink)}
+.bp .c-app::before{content:"";display:block;width:9px;height:14px;border:1.5px solid var(--blue);border-radius:2px;margin-bottom:8px}
+.bp .c-people{background:var(--paper-2)}
+.bp .c-people::before{content:"";display:block;width:12px;height:12px;border-radius:50% 50% 3px 3px;background:radial-gradient(circle at 50% 30%,var(--ink) 0 3px,transparent 3.5px),linear-gradient(transparent 55%,var(--ink) 55%);margin-bottom:8px}
+.bp .c-sys{background:transparent;box-shadow:inset 0 0 0 1px #B9B4A8;background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(20,20,19,.025) 6px 7px);font-family:var(--mono);font-size:12px;line-height:1.5;color:#3E3C37}
+.bp .line{display:flex;align-items:center;gap:12px;padding:6px 0!important;border-radius:0!important;background:transparent;color:var(--blue);font-size:10px}
+.bp .line::after{content:"";flex:1;border-top:1.5px dashed var(--blue);opacity:.6}
+.bp .pain{background:rgba(180,67,47,.08);box-shadow:none;color:#8E2F1F}
+.bp .fix{background:var(--blue);color:#fff;font-weight:500}
+.bp .fix::before{content:"↑ ";color:var(--on-blue-soft)}
+@media (min-width:1500px){.bp-scrollhint{display:none}}
+/* screenshots ~10% larger */
+.frame{padding:14px;aspect-ratio:8/11}
+.frame img{max-width:88%}
+.explore .ef{padding:7px}
+/* type: shared with Sleepwell and the portfolio: Newsreader display + Roboto text and labels */
+:root{--display:"Newsreader",Georgia,"Times New Roman",serif;--serif:"Roboto","Helvetica Neue",Arial,sans-serif;--label:"Roboto","Helvetica Neue",Arial,sans-serif;--mono:"Roboto","Helvetica Neue",Arial,sans-serif;--sub:#5F636A}
+body{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.7;letter-spacing:.003em;color:#2A2926}
+h1,h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 72;letter-spacing:-.03em}
+.hero h1{font-weight:400;font-size:clamp(46px,6.6vw,92px);line-height:.98;letter-spacing:-.035em}
+.stop h2{font-size:clamp(34px,4vw,54px);line-height:1.02}
+.band h2{font-size:clamp(42px,5.6vw,80px);line-height:.98;letter-spacing:-.035em}
+h1 em,h2 em,.big-line em,.hero h1 em,.band h2 em,.closing .big-line em{font-family:var(--display);font-style:italic;font-weight:inherit;letter-spacing:-.02em}
+h3{font-family:var(--label);font-weight:500;letter-spacing:-.005em}
+.decision h3,.insight h3,.lesson h3{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 48;letter-spacing:-.015em}
+.decision h3{font-size:clamp(26px,2.8vw,34px)}
+.insight h3{font-size:22px}
+.lesson h3{font-size:24px}
+.hero .lede,.lede{font-family:var(--label);font-weight:400;font-size:clamp(19px,1.7vw,22px);line-height:1.55;letter-spacing:0;color:var(--sub);max-width:46ch}
+.big-line,.closing .big-line{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.025em}
+.prose{color:#2A2926}
+.hl{font-weight:500}
+.mono{font-family:var(--label);font-weight:500;letter-spacing:.1em;font-size:12px;font-variant-numeric:tabular-nums}
+.stop-head > .mono,.band > .wrap > .mono{align-self:flex-start;padding-bottom:6px;border-bottom:1px solid currentColor}
+.stop-head > .mono .dot{display:none}
+.ride-hint{font-family:var(--label);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px;line-height:1.6}
+.stat-num,.nums .big,.wins .w-big{font-family:var(--display);font-weight:500;letter-spacing:-.03em}
+.quote{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em}
+.trio p,.rows p,.nums p,.wins p,.bp,.lesson p,.hero-meta dd,.index a,.insight .so{font-family:var(--label)}
+.lesson p{font-weight:400}
+.toggle{white-space:nowrap;font-family:var(--label);letter-spacing:.14em}
+.il .lb,.il .fl,.il .lbw{font-family:"Roboto",Arial,sans-serif;font-weight:500}
+.top{background:rgba(246,244,239,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+</style>
+<link rel="stylesheet" href="../shared.css">
+</head><body>
+
+<div class="lobby" id="lobby" aria-hidden="true"><div class="lobby-disp"><b>▲</b>G · LOBBY</div><div class="door l"></div><div class="door r"></div></div>
+<nav class="lift-panel" id="liftPanel" aria-label="Floors"><div class="lp-display" aria-live="polite"><span class="lp-arrow" aria-hidden="true">▲</span><span class="lp-num">G</span></div><ol><li><button type="button" data-go="08" aria-label="Floor 08: What it taught me" title="What it taught me">8</button></li><li><button type="button" data-go="07" aria-label="Floor 07: What we changed" title="What we changed">7</button></li><li><button type="button" data-go="06" aria-label="Floor 06: Who I learned from" title="Who I learned from">6</button></li><li><button type="button" data-go="05" aria-label="Floor 05: The brief" title="The brief">5</button></li><li><button type="button" data-go="04" aria-label="Floor 04: A mechanic's day" title="A mechanic's day">4</button></li><li><button type="button" data-go="03" aria-label="Floor 03: My role" title="My role">3</button></li><li><button type="button" data-go="02" aria-label="Floor 02: Why every trip matters" title="Why every trip matters">2</button></li><li><button type="button" data-go="01" aria-label="Floor 01: How lifts get fixed" title="How lifts get fixed">1</button></li><li><button type="button" data-go="G" aria-label="Floor G: Lobby" title="Lobby">G</button></li></ol><button class="lp-sound" type="button" aria-pressed="false" aria-label="Turn lift sounds on" title="Lift sounds"><svg class="off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6.3 6.3 0 0 1 0 9" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></button></nav>
+<header class="top">
+  <div class="wrap">
+    <a class="sg-home" href="../index.html"><b>Shagun Gupta</b><span class="sg-crumb">/ Otis ONE View</span></a>
+    <div class="sg-right"><nav class="sg-nav" aria-label="Main"><a href="../index.html#work" class="sg-hide-s">All work</a><a href="../resume.pdf" target="_blank" rel="noopener" class="sg-hide-s">Resume ↗</a><a href="../index.html#contact" class="sg-pill">Say hello</a></nav><button class="toggle" id="flagToggle" type="button" aria-pressed="false">Hide draft notes</button></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<section class="hero" data-floor="G">
+  <div class="wrap">
+    <div class="hero-main">
+      <h1>Fixing elevators <em>remotely</em> to cut down site visits</h1>
+      <p class="lede">Redesigning the app 50,000+ outsourced mechanics use to fix OTIS lifts remotely, so fewer problems need a trip.</p>
+      <p class="mono ride-hint"><span class="dot"></span>Scroll to ride up, floor by floor. Lift sounds are off; turn them on with the speaker button next to the floor display.</p>
+    </div>
+    <aside class="hero-meta">
+      <dl>
+        <div><dt class="mono">Role</dt><dd>Lead UX/UI Designer</dd></div>
+        <div><dt class="mono">Company</dt><dd>LTIMindtree, for OTIS Global Elevators</dd></div>
+        <div><dt class="mono">Timeline</dt><dd>Jan 2023 to Sep 2025</dd></div>
+        <div><dt class="mono">Scale</dt><dd>50,000+ mechanics in NAA, EMEA, APAC and China</dd></div>
+        <div><dt class="mono">Domain</dt><dd>Field service, IoT, mobile</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<nav class="index" aria-label="Journey">
+  <div class="wrap">
+    <ol>
+      <li><a href="#how"><span class="mono">01</span>How do elevators get fixed?</a></li>
+      <li><a href="#cost"><span class="mono">02</span>Why every trip matters</a></li>
+      <li><a href="#role"><span class="mono">03</span>My role</a></li>
+      <li><a href="#day"><span class="mono">04</span>A mechanic's day</a></li>
+      <li><a href="#brief"><span class="mono">05</span>The brief vs the problem</a></li>
+      <li><a href="#listen"><span class="mono">06</span>Who I learned from</a></li>
+      <li><a href="#decisions"><span class="mono">07</span>What we changed</a></li>
+      <li><a href="#learned"><span class="mono">08</span>What it taught me</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- 01 -->
+<section class="stop" id="how" data-floor="01">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 01 · Context</span>
+      <h2>Wait, how does an elevator even get fixed?</h2>
+      <figure class="illo tall" aria-label="Inside the shaft"><div class="illo-stage"><svg class="il" viewBox="0 0 420 560" role="img" aria-labelledby="il1t"><title id="il1t">Cutaway of a lift: machine and gateway on top, cab and counterweight moving on ropes, an IoT sensor on the cab sending a heartbeat to the cloud and on to the mechanic's app</title><polygon class="wall" points="190,420 103.4,470 103.4,150 190,100"/><polygon class="wall2" points="190,420 293.9,480 293.9,160 190,100"/><polygon class="p k" points="190,420 293.9,480 207.3,530 103.4,470"/><text class="fl" x="85.4" y="466">G</text><polyline class="lvl" points="103.4,390 190,340 293.9,400"/><text class="fl" x="85.4" y="386">01</text><polyline class="lvl" points="103.4,310 190,260 293.9,320"/><text class="fl" x="85.4" y="306">02</text><polyline class="lvl" points="103.4,230 190,180 293.9,240"/><text class="fl" x="85.4" y="226">03</text><line class="rail" x1="160.6" y1="437" x2="160.6" y2="117"/><line class="rail" x1="132.8" y1="453" x2="132.8" y2="133"/><g transform="translate(0,-30)"><g><polygon class="w k" points="142.4,472.5 203,507.5 203,427.5 142.4,392.5"/><polygon class="t k" points="254.9,477.5 203,507.5 203,427.5 254.9,397.5"/><polygon class="p k" points="194.3,362.5 254.9,397.5 203,427.5 142.4,392.5"/><polygon class="door k" points="154.5,473.5 190.9,494.5 190.9,436.5 154.5,415.5"/><line class="k" x1="172.7" y1="484" x2="172.7" y2="426"/><polygon class="ink" points="164.9,417.5 180.5,426.5 180.5,419.5 164.9,410.5"/><polygon class="bd k" points="183.9,376.5 196.1,383.5 196.1,376.5 183.9,369.5"/><polygon class="b k" points="206.5,377.5 196.1,383.5 196.1,376.5 206.5,370.5"/><polygon class="b k" points="194.3,363.5 206.5,370.5 196.1,376.5 183.9,369.5"/><line class="k" x1="195.2" y1="370" x2="195.2" y2="358"/><circle class="pulse" cx="195.2" cy="358" r="3"><animate attributeName="r" values="3;22" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle><circle class="b" cx="195.2" cy="358" r="2.6"/><line class="lead" x1="138.4" y1="432.5" x2="102.4" y2="432.5"/><text class="lb" x="98.4" y="435.5" text-anchor="end">CAB</text><line class="lead" x1="187.2" y1="352" x2="131.2" y2="352"/><text class="lb" x="127.2" y="355" text-anchor="end">IOT SENSOR</text><animateTransform attributeName="transform" type="translate" values="0,0;0,-140;0,-140;0,0;0,0" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".6 0 .4 1;0 0 1 1;.6 0 .4 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></g></g><line class="rope" x1="198.7" y1="123" x2="198.7" y2="365"><animate attributeName="y2" values="365;225;225;365;365" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".6 0 .4 1;0 0 1 1;.6 0 .4 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></line><g transform="translate(0,-230)"><g><polygon class="bd k" points="228.1,499 240.2,506 240.2,450 228.1,443"/><polygon class="b k" points="252.4,499 240.2,506 240.2,450 252.4,443"/><polygon class="b k" points="240.2,436 252.4,443 240.2,450 228.1,443"/><line class="wline" x1="228.1" y1="485" x2="240.2" y2="492"/><line class="wline" x1="228.1" y1="471" x2="240.2" y2="478"/><line class="wline" x1="228.1" y1="457" x2="240.2" y2="464"/><animateTransform attributeName="transform" type="translate" values="0,0;0,140;0,140;0,0;0,0" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".6 0 .4 1;0 0 1 1;.6 0 .4 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></g></g><line class="rope" x1="240.2" y1="147" x2="240.2" y2="213"><animate attributeName="y2" values="213;353;353;213;213" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".6 0 .4 1;0 0 1 1;.6 0 .4 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></line><g transform="translate(0,-230)"><g><line class="lead" x1="252.3" y1="474.5" x2="302.3" y2="474.5"/><text class="lb" x="306.3" y="477.5" text-anchor="start">COUNTERWEIGHT</text><animateTransform attributeName="transform" type="translate" values="0,0;0,140;0,140;0,0;0,0" keyTimes="0;.4;.5;.9;1" calcMode="spline" keySplines=".6 0 .4 1;0 0 1 1;.6 0 .4 1;0 0 1 1" dur="10s" repeatCount="indefinite"/></g></g><line class="k" x1="293.9" y1="480" x2="293.9" y2="160"/><line class="k" x1="103.4" y1="470" x2="103.4" y2="150"/><polyline class="k" points="103.4,150 207.3,210 293.9,160"/><polygon class="w k" points="93,150 207.3,216 207.3,206 93,140"/><polygon class="t k" points="304.3,160 207.3,216 207.3,206 304.3,150"/><polygon class="p k" points="190,84 304.3,150 207.3,206 93,140"/><polygon class="bd k" points="145,130 174.4,147 174.4,117 145,100"/><polygon class="b k" points="202.1,131 174.4,147 174.4,117 202.1,101"/><polygon class="b k" points="172.7,84 202.1,101 174.4,117 145,100"/><polygon class="ink k" points="120.7,144 136.3,153 136.3,141 120.7,132"/><polygon class="t k" points="148.4,146 136.3,153 136.3,141 148.4,134"/><polygon class="w k" points="132.8,125 148.4,134 136.3,141 120.7,132"/><polygon class="w k" points="240.2,147 240.1,143.8 239.5,140.4 238.6,136.9 237.4,133.4 235.9,129.9 234.1,126.5 232.1,123.3 229.8,120.2 227.4,117.4 224.8,114.9 222.2,112.8 219.4,111 216.7,109.6 214.1,108.7 211.5,108.2 209.1,108.2 206.8,108.7 204.7,109.5 203,110.9 201.4,112.6 200.2,114.7 199.4,117.2 198.8,120 198.7,123 198.8,126.2 199.4,129.6 200.2,133.1 201.4,136.6 203,140.1 204.7,143.5 206.8,146.7 209.1,149.8 211.5,152.6 214.1,155.1 216.7,157.2 219.4,159 222.2,160.4 224.8,161.3 227.4,161.8 229.8,161.8 232.1,161.3 234.1,160.5 235.9,159.1 237.4,157.4 238.6,155.3 239.5,152.8 240.1,150"/><polygon class="spin" points="235.9,144.5 235.8,141.9 235.3,139.3 234.6,136.5 233.7,133.7 232.5,131 231.1,128.3 229.5,125.7 227.7,123.3 225.7,121.1 223.7,119.1 221.6,117.4 219.4,116 217.3,114.9 215.2,114.2 213.1,113.8 211.2,113.8 209.4,114.1 207.8,114.8 206.4,115.9 205.2,117.3 204.2,119 203.6,120.9 203.1,123.1 203,125.5 203.1,128.1 203.6,130.7 204.2,133.5 205.2,136.3 206.4,139 207.8,141.7 209.4,144.3 211.2,146.7 213.1,148.9 215.2,150.9 217.3,152.6 219.4,154 221.6,155.1 223.7,155.8 225.7,156.2 227.7,156.2 229.5,155.9 231.1,155.2 232.5,154.1 233.7,152.7 234.6,151 235.3,149.1 235.8,146.9"/><polygon class="ink" points="225.5,138.5 225.3,136.6 224.7,134.5 223.7,132.5 222.5,130.7 221,129.1 219.4,128 217.9,127.3 216.4,127.2 215.2,127.6 214.2,128.5 213.6,129.8 213.4,131.5 213.6,133.4 214.2,135.5 215.2,137.5 216.4,139.3 217.9,140.9 219.4,142 221,142.7 222.5,142.8 223.7,142.4 224.7,141.5 225.3,140.2"/><line class="k" x1="188.3" y1="117" x2="213.4" y2="131.5"/><line class="lead" x1="141" y1="100" x2="107" y2="100"/><text class="lb" x="103" y="103" text-anchor="end">MACHINE</text><line class="lead" x1="116.7" y1="138" x2="94.7" y2="138"/><text class="lb" x="90.7" y="141" text-anchor="end">GATEWAY</text><line class="lead" x1="204.7" y1="175" x2="301.9" y2="175"/><text class="lb" x="305.9" y="178" text-anchor="start">ROPES</text><path class="cable" d="M134.6 133 C 134.6 73, 300 40, 318 70"/><path class="w k" d="M318 96 a18 18 0 0 1 4-35 a24 24 0 0 1 45-6 a17 17 0 0 1 27 14 a14 14 0 0 1-2 27 Z"/><polyline class="beat" points="326,82 340,82 346,70 353,94 360,76 365,82 386,82"/><text class="lb" x="356" y="118" text-anchor="middle">CLOUD</text><path class="cable" d="M380 124 C 410 200, 410 380, 384 456"/><g transform="translate(0,254)"><rect class="ink" x="352" y="198" width="40" height="72" rx="7"/><rect class="w" x="356" y="206" width="32" height="54" rx="2"/><rect class="b" x="359" y="210" width="26" height="9"/><rect class="t" x="359" y="223" width="26" height="6"/><rect class="t" x="359" y="232" width="18" height="6"/><rect class="t" x="359" y="241" width="22" height="6"/><circle class="alert" cx="384" cy="244" r="4"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle></g><text class="lb" x="372" y="542" text-anchor="middle">MECHANIC'S APP</text></svg><div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div></div><figcaption class="illo-cap mono"><span>Floor 01</span><span>Inside the shaft</span></figcaption></figure>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>Picture the lift in your office building. You only think about it when it stops working. But behind it is <span class="hl">a whole service</span>: devices inside the lift that report its health, a city manager who assigns a mechanic to look after it, and that mechanic, who fixes it.</p>
+        <p>At OTIS, most lifts and escalators now have small <strong>IoT devices</strong> fitted inside them. These devices keep sending data to the cloud, a kind of pulse we called the <strong>heartbeat</strong>: which way the car is moving, which floor it's at and how fast it's running. If the pulse looks wrong, the system sends an alarm.</p>
+        <p>That data lands in <strong>Otis ONE View</strong> (OOV), the app on the mechanic's phone. So in simple terms:</p>
+      </div>
+      <div class="trio">
+        <div><span class="n">1</span><h3>The lift talks</h3><p>IoT devices inside the lift keep reporting how it's doing.</p></div>
+        <div><span class="n">2</span><h3>The cloud listens</h3><p>The cloud spots problems and flags the urgent ones first.</p></div>
+        <div><span class="n">3</span><h3>The mechanic acts</h3><p>The app shows the mechanic what's wrong, so they can fix it remotely.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="stop" id="cost" data-floor="02">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 02 · The stakes</span>
+      <h2>Every trip to a building costs money</h2>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>OTIS outsources a lot of its mechanics, so <span class="hl">every site visit is a direct cost</span>: the mechanic's time, the travel, and a lift that stays down while they're on the way.</p>
+        <p>Two things in the service bring that cost down:</p>
+        <ol class="points">
+          <li><span class="pn">1</span><p>Alarms are sorted by priority, and a lot of issues <strong>can be fixed remotely through the app itself</strong>, so the mechanic doesn't have to physically go every time.</p></li>
+          <li><span class="pn">2</span><p>A <strong>city manager plans each mechanic's route</strong> by location and assigns the units along it, so nobody is driving across the city for one job.</p></li>
+        </ol>
+        <div class="stat">
+          <span class="stat-num">~95%</span>
+          <p>cost reduction on mechanic visits over six years. <span class="flag">CHECK: source</span></p>
+        </div>
+        <p>So the app isn't a nice-to-have. If it's confusing, a mechanic drives out to check something they could have fixed from a screen. <span class="hl">Bad UX here has a fuel bill.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="stop role" id="role" data-floor="03">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 03 · Me</span>
+      <h2><span class="sq" aria-hidden="true"></span>My role</h2>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>A business and IT background, a PGDM in design and innovation, and then the OTIS account at LTIMindtree in 2023, joining as lead designer to support and maintain the app.</p>
+        <p>The role sat at <span class="hl">the centre of product development</span>: understanding the product and the user, brainstorming features with the PM, and working with developers to get features live.</p>
+      </div>
+      <div class="wins" aria-label="What I did">
+        <div><span class="w-big">OOV 2.0</span><p>Led the redesign of the app, and supported 4 other OTIS apps</p></div>
+        <div><span class="w-big">1 → 6</span><p>Grew the design team from just me to six designers</p></div>
+        <div><span class="w-big">CoE</span><p>That team became a Center of Excellence on the OTIS account</p></div>
+        <div><span class="w-big">Extended</span><p>Built new patterns on OTIS's field design system where on-site work needed them</p></div>
+      </div>
+      <p class="quiet" style="font-size:16px">Also: mentored a junior designer and supported design for RFP proposals for other strategic accounts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="stop" id="day" data-floor="04">
+  <div class="wrap">
+    <div class="stop-grid">
+      <div class="stop-head">
+        <span class="mono"><span class="dot"></span>Floor 04 · The journey</span>
+        <h2>What does a mechanic's day actually look like?</h2>
+        <figure class="illo" aria-label="An alarm, a route, a lift"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="il2t"><title id="il2t">A mechanic beside a lift, checking an alarm on their phone, with a route to the next building</title><line class="k" x1="16" y1="300" x2="404" y2="300"/><path class="route" d="M300 300 C 340 300, 340 220, 360 190 S 380 130, 372 112"/><rect class="w k" x="344" y="58" width="48" height="58"/><rect class="t" x="350" y="64" width="8" height="8"/><rect class="t" x="364" y="64" width="8" height="8"/><rect class="t" x="378" y="64" width="8" height="8"/><rect class="t" x="350" y="80" width="8" height="8"/><rect class="t" x="364" y="80" width="8" height="8"/><rect class="t" x="378" y="80" width="8" height="8"/><rect class="t" x="350" y="96" width="8" height="8"/><rect class="t" x="364" y="96" width="8" height="8"/><rect class="t" x="378" y="96" width="8" height="8"/><g><path class="b k" d="M368 20 a12 12 0 0 1 12 12 c0 10-12 22-12 22 s-12-12-12-22 a12 12 0 0 1 12-12 Z"/><circle class="w" cx="368" cy="32" r="4"/><animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="2.2s" repeatCount="indefinite"/></g><rect class="p k" x="56" y="76" width="158" height="224"/><rect class="ink" x="70" y="110" width="130" height="190"/><rect class="steel k" x="74" y="114" width="61" height="186"/><rect class="steel k" x="135" y="114" width="61" height="186"/><rect class="ink" x="113" y="82" width="44" height="18" rx="2"/><text class="disp" x="141" y="96" text-anchor="middle">03<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="4s" repeatCount="indefinite"/></text><text class="disp" x="141" y="96" text-anchor="middle" opacity="0">04<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="4s" repeatCount="indefinite"/></text><path class="arr" d="M117 92 l5-7 5 7 Z"/><rect class="w k" x="208" y="190" width="12" height="28" rx="2"/><circle class="b" cx="214" cy="198" r="3"/><circle class="t k" cx="214" cy="210" r="3"/><g><rect class="alertbg" x="206" y="110" width="74" height="26" rx="13"/><circle class="w" cx="220" cy="123" r="4"/><text class="lbw" x="230" y="127">ALARM</text><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.6;.7;1" dur="5s" repeatCount="indefinite"/></g><g transform="translate(276,300) scale(1)"><rect class="ink" x="-20" y="-62" width="16" height="58"/><rect class="ink" x="4" y="-62" width="16" height="58"/><rect class="bd" x="-23" y="-6" width="20" height="7" rx="2"/><rect class="bd" x="3" y="-6" width="20" height="7" rx="2"/><path class="b k" d="M-26 -126 Q-26 -132 -18 -132 L18 -132 Q26 -132 26 -126 L24 -60 L-24 -60 Z"/><line class="strip" x1="-25" y1="-96" x2="25" y2="-96"/><line class="strip" x1="-24" y1="-80" x2="24" y2="-80"/><line class="kw" x1="0" y1="-132" x2="0" y2="-60"/><circle class="w k" cx="0" cy="-146" r="13"/><path class="b k" d="M-14 -150 A14 13 0 0 1 14 -150 Z"/><line class="brim" x1="-18" y1="-150" x2="18" y2="-150"/><path class="w k" d="M-26 -124 L-34 -80 L-27 -78 L-20 -112 Z"/><path class="w k" d="M22 -124 L36 -98 L14 -88 L12 -95 L26 -102 L18 -114 Z"/><rect class="ink" x="4" y="-108" width="13" height="22" rx="2.5" transform="rotate(-10 10 -97)"/><rect class="screen" x="6.5" y="-105" width="8" height="15" rx="1" transform="rotate(-10 10 -97)"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></rect></g><rect class="b k" x="304" y="280" width="34" height="20" rx="2"/><path class="k" d="M313 280 v-6 h16 v6"/><line class="kw" x1="304" y1="288" x2="338" y2="288"/></svg><div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div></div><figcaption class="illo-cap mono"><span>Floor 04</span><span>An alarm, a route, a lift</span></figcaption></figure>
+      </div>
+      <div class="stop-body">
+        <div class="prose">
+          <p>Say a lift in an office building starts misbehaving. Here's what happens next:</p>
+        </div>
+        <ol class="points">
+          <li><span class="pn">1</span><p>The lift's IoT devices notice something is off and an <strong>alarm lands on the mechanic's phone</strong>, marked by priority.</p></li>
+          <li><span class="pn">2</span><p>The mechanic opens the unit in the app, checks its live data and <strong>tries to fix it remotely</strong>.</p></li>
+          <li><span class="pn">3</span><p>If that doesn't work, they go on site, following the <strong>route their city manager planned</strong>.</p></li>
+          <li><span class="pn">4</span><p>On site, they find the right lift in the app and <strong>fix it step by step</strong> with a guided checklist.</p></li>
+          <li><span class="pn">5</span><p>They complete the checklist, and the job closes once the <strong>heartbeat is back to normal</strong>.</p></li>
+        </ol>
+        <div class="prose">
+          <p>Before touching a screen, I <span class="hl">mapped this end to end</span> in the blueprint below: what the mechanic does, what the app shows, and the people and systems behind it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-wrap">
+      <div class="bp-caption"><span class="mono">Service blueprint · Otis ONE View</span><span class="mono bp-legend"><span><i class="lg lg-front"></i>Frontstage</span> <span><i class="lg lg-back"></i>Backstage</span> <span><i class="lg lg-pain"></i>Pain</span> <span><i class="lg lg-fix"></i>2.0 fix</span> <span class="bp-scrollhint">· Scroll sideways →</span></span></div>
+      <div class="bp-scroll" tabindex="0" role="region" aria-label="Service blueprint table">
+        <div class="bp">
+          <div class="lane">Stage</div>
+          <div class="stage"><small class="wide">0 · once per lift</small>Commission the lift</div>
+          <div class="stage"><small>1</small>Alarm comes in</div>
+          <div class="stage"><small>2</small>Check it remotely</div>
+          <div class="stage"><small>3</small>Plan the route</div>
+          <div class="stage"><small>4</small>Find the unit on site</div>
+          <div class="stage"><small>5</small>Fix it, step by step</div>
+          <div class="stage"><small>6</small>Close the job</div>
+          <div class="lane lane-mech"><small>Frontstage</small>Mechanic does</div>
+          <div class=" c-mech">Connects the IoT devices to the lift's gateway and confirms the hardware</div>
+          <div class=" c-mech">Gets an alarm on their phone, sorted by priority</div>
+          <div class=" c-mech">Looks at the live data and tries a remote fix first</div>
+          <div class=" c-mech">Follows the route their city manager set</div>
+          <div class=" c-mech">Maps the hoistway location in the app to find the right unit</div>
+          <div class=" c-mech">Works through a checklist with guided maintenance</div>
+          <div class=" c-mech">Fills in the checklist and watches the heartbeat go back to normal</div>
+          <div class="lane lane-app"><small>Frontstage</small>In the app</div>
+          <div class=" c-app">Commissioning flow</div>
+          <div class=" c-app">Unit list and alarms</div>
+          <div class=" c-app">Unit details, live status, logs and REM alarms</div>
+          <div class=" c-app">My units, watch list</div>
+          <div class=" c-app">Unit search and QR scan</div>
+          <div class=" c-app">Guided maintenance</div>
+          <div class=" c-app">Checklist submit, unit status</div>
+          <div class="line">Line of interaction</div>
+          <div class="lane lane-people"><small>Backstage</small>People behind it</div>
+          <div class=" c-people">Regional mechanic</div>
+          <div class=" c-people">City manager keeps an eye on workload</div>
+          <div class=" c-people">Mechanic</div>
+          <div class=" c-people">City manager assigns units by location</div>
+          <div class=" c-people">Mechanic</div>
+          <div class=" c-people">Technical expert gives recommendations</div>
+          <div class=" c-people">City manager sees the job closed</div>
+          <div class="line">Line of visibility</div>
+          <div class="lane lane-sys"><small>Backstage</small>Systems</div>
+          <div class=" c-sys">Gateway + region platform: CPIB (NAA), Robustel (China), MyWerk/V3 (EMEA)</div>
+          <div class=" c-sys">IoT devices send heartbeats, cloud rules raise the alarm</div>
+          <div class=" c-sys">Cloud syncs direction, position, speed, operation mode</div>
+          <div class=" c-sys">Unit and route data</div>
+          <div class=" c-sys">Unit IDs mapped to locations</div>
+          <div class=" c-sys">Checklist generated from the unit's own data</div>
+          <div class=" c-sys">Heartbeat returns to normal</div>
+          <div class="lane lane-pain lane-painrow"><small>Before 2.0</small>Pain before</div>
+          <div class="pain  c-painrow">12+ steps across 6 screens, typed IDs, errors found only after install</div>
+          <div class="pain  c-painrow">Urgent and routine looked almost the same</div>
+          <div class="pain  c-painrow">Critical data buried in long lists</div>
+          <div class="pain  c-painrow">Location shown only as lat-long values, no address, and no way to adjust it</div>
+          <div class="pain  c-painrow">Hamburger-only navigation, hard to move around</div>
+          <div class="pain  c-painrow">Key details buried, no sense of what comes first</div>
+          <div class="pain  c-painrow">Inconsistent errors and patterns across the app</div>
+          <div class="lane lane-fixrow"><small>After 2.0</small>What 2.0 changed</div>
+          <div class="fix  c-fixrow">Six guided steps with progress, scanning and live checks</div>
+          <div class="fix  c-fixrow">Home screen with urgent units first, colour-coded</div>
+          <div class="fix  c-fixrow">Unit health at a glance, quick actions</div>
+          <div class="fix  c-fixrow">Real address on a map with a pin the mechanic can move, borrowed from delivery apps</div>
+          <div class="fix  c-fixrow">Clear navigation, search and scan up front</div>
+          <div class="fix  c-fixrow">Prioritised list with icon filters</div>
+          <div class="fix  c-fixrow">One set of patterns from the updated design system</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="stop" id="brief" data-floor="05">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 05 · The reframe</span>
+      <h2>A fresh coat of paint, or a better way to work?</h2>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>The app was moving from Xamarin to MAUI, a technical migration. Around the same time, OTIS's in-house design team released new <strong>Field Mobility Guidelines</strong>. That gave us a redesign opportunity, scoped as a visual uplift so the app would look like OTIS's other field applications.</p>
+        <p>When I worked through them against real mechanic flows, parts of the guidelines felt outdated for a field tool. Restyling would have given us a prettier version of the same heavy procedures. So I pushed it as a complete redesign initiative: <strong>rethink the user flows, remove the friction points and ease the mechanic's cognitive load</strong>, so they spend less time and effort on site.</p>
+        <p>The business was cautious, and fairly so. This is an app with 50,000+ users and a tight release cycle, and disruption can lose you users. The product team saw it as a cosmetic refresh. To get a yes, I took up a POC that redefined the MVP flow, and showed "art of possible" screens next to examples from leading field mobility apps. That moved the conversation <span class="hl">from how it looks to what it does.</span></p>
+      </div>
+      <blockquote class="quote">If we're rebuilding it anyway, how do we reduce navigation and ticket closing time for the mechanic?<cite class="mono">The question I kept bringing back to the table</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="stop" id="listen" data-floor="06">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 06 · Research</span>
+      <h2>Who did I learn from?</h2>
+      <figure class="illo" aria-label="The people who fix it"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="il3t"><title id="il3t">A mechanic fixing a lift at its control cabinet, explaining what they are doing, while the lift is closed for maintenance</title><line class="k" x1="16" y1="300" x2="404" y2="300"/><rect class="p k" x="216" y="76" width="158" height="224"/><rect class="ink" x="230" y="110" width="130" height="190"/><rect class="steel k" x="234" y="114" width="61" height="186"/><rect class="steel k" x="295" y="114" width="61" height="186"/><rect class="ink" x="273" y="82" width="44" height="18" rx="2"/><text class="disp" x="295" y="96" text-anchor="middle">--</text><rect class="w k" x="214" y="238" width="162" height="14"/><path class="b" d="M223 238 h9 l-9 14 h-9 Z"/><path class="b" d="M241 238 h9 l-9 14 h-9 Z"/><path class="b" d="M259 238 h9 l-9 14 h-9 Z"/><path class="b" d="M277 238 h9 l-9 14 h-9 Z"/><path class="b" d="M295 238 h9 l-9 14 h-9 Z"/><path class="b" d="M313 238 h9 l-9 14 h-9 Z"/><path class="b" d="M331 238 h9 l-9 14 h-9 Z"/><path class="b" d="M349 238 h9 l-9 14 h-9 Z"/><path class="b" d="M367 238 h9 l-9 14 h-9 Z"/><rect class="k" x="214" y="238" width="162" height="14" style="fill:none"/><line class="k" x1="222" y1="252" x2="222" y2="300"/><line class="k" x1="368" y1="252" x2="368" y2="300"/><line class="k" x1="212" y1="300" x2="232" y2="300"/><line class="k" x1="358" y1="300" x2="378" y2="300"/><rect class="w k" x="120" y="140" width="56" height="96"/><rect class="ink" x="126" y="146" width="44" height="84"/><path class="t k" d="M176 140 l22 -8 v112 l-22 -8 Z"/><rect class="b" x="132" y="156" width="14" height="8"/><path class="wire" d="M146 160 C 154 160, 152 170, 164 170"/><rect class="tb" x="132" y="172" width="14" height="8"/><path class="wire" d="M146 176 C 154 176, 152 186, 164 186"/><rect class="b" x="132" y="188" width="14" height="8"/><path class="wire" d="M146 192 C 154 192, 152 202, 164 202"/><rect class="tb" x="132" y="204" width="14" height="8"/><path class="wire" d="M146 208 C 154 208, 152 218, 164 218"/><circle class="led" cx="160" cy="154" r="3"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><g transform="translate(78,300)"><rect class="ink" x="-14" y="-62" width="14" height="58"/><rect class="ink" x="2" y="-62" width="14" height="58" transform="rotate(-8 9 -62)"/><rect class="bd" x="-16" y="-6" width="24" height="7" rx="2"/><rect class="bd" x="8" y="-6" width="24" height="7" rx="2"/><path class="b k" d="M-18 -128 L14 -132 L22 -62 L-18 -60 Z"/><line class="strip" x1="-18" y1="-94" x2="19" y2="-96"/><circle class="w k" cx="2" cy="-146" r="13"/><path class="b k" d="M-12 -150 A14 13 0 0 1 16 -150 Z"/><line class="brim" x1="-14" y1="-150" x2="24" y2="-150"/><g><path class="w k" d="M8 -122 L48 -112 L48 -104 L6 -110 Z"/><g transform="translate(50,-108)"><path class="tb k" d="M0 -3 h22 a6 6 0 1 1 0 6 h-22 Z"/><animateTransform attributeName="transform" type="rotate" values="-12 0 0;14 0 0;-12 0 0" dur="1.4s" additive="sum" repeatCount="indefinite"/></g></g></g><circle class="b" cx="150" cy="180" r="2"><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle class="b" cx="156" cy="172" r="2"><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="0.4s" repeatCount="indefinite"/></circle><circle class="b" cx="144" cy="168" r="2"><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="0.8s" repeatCount="indefinite"/></circle><g><path class="w k" d="M26 52 h86 a8 8 0 0 1 8 8 v26 a8 8 0 0 1-8 8 h-52 l-12 12 v-12 h-22 a8 8 0 0 1-8-8 v-26 a8 8 0 0 1 8-8 Z"/><rect class="t" x="32" y="62" width="70" height="6"/><rect class="t" x="32" y="74" width="50" height="6"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.45;.55;1" dur="6s" repeatCount="indefinite"/></g><g opacity="0"><path class="b" d="M112 30 h80 a8 8 0 0 1 8 8 v26 a8 8 0 0 1-8 8 h-58 l-12 12 v-12 h-10 a8 8 0 0 1-8-8 v-26 a8 8 0 0 1 8-8 Z"/><rect class="w" x="118" y="40" width="64" height="6"/><rect class="w" x="118" y="52" width="40" height="6"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.55;.92;1" dur="6s" repeatCount="indefinite"/></g></svg><div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div></div><figcaption class="illo-cap mono"><span>Floor 06</span><span>The people who fix it</span></figcaption></figure>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>I couldn't have done this alone, not without <span class="hl">the people who breathe this product</span>. So my research started with them.</p>
+        <p><strong>The PM first.</strong> I learned the business goals and the IoT and cloud side from the PM, so I could shape features, not just draw them.</p>
+        <p><strong>City managers, through workshops.</strong> They talk to mechanics every day, and in every region they said the same thing:</p>
+      </div>
+      <blockquote class="quote">Our mechanics know the process inside out. It just asks too much of them. Can we decomplicate it?<cite class="mono">City managers, in the workshops</cite></blockquote>
+      <div class="prose">
+        <p><strong>Weekly workshops with the people who build it.</strong> PMs, product owners, the scrum master and the dev team, plus OTIS's own client-side product owners for ideation. Each flow was refined with the product owner before we froze it for development.</p>
+        <p><strong>Mechanics, through UAT (user acceptance testing).</strong> No field visits, so I heard them through city managers, then <span class="hl">tested every flow with them in UAT demos</span> before release.</p>
+        <p><strong>The app and the design system, audited.</strong> A heuristic evaluation, a need-gap analysis and an accessibility check.</p>
+      </div>
+      <div class="insights" aria-label="What we heard and what it meant">
+        <div class="insights-head"><span class="mono">What we heard</span><span class="mono">→ What it meant for the design</span></div>
+        <div class="insights-grid">
+          <div class="insight"><span class="src">From city managers</span><h3>"Does this lift need me?" comes first</h3><p class="so">Lead with health and urgency, not an alphabetical list.</p></div>
+          <div class="insight"><span class="src">From UAT demos</span><h3>Setup mistakes come back as wrong alarms</h3><p class="so">Check details during setup, while the mechanic is still at the lift.</p></div>
+          <div class="insight"><span class="src">From PM and dev workshops</span><h3>Each region runs on a different platform</h3><p class="so">One flow for everyone. Region-specific steps only when needed.</p></div>
+          <div class="insight"><span class="src">From product owners</span><h3>50,000+ busy users, risky releases</h3><p class="so">Keep what mechanics already know. Retention over revolution.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="stop" id="decisions" data-floor="07">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 07 · Design</span>
+      <h2>What we changed, one question at a time</h2>
+      <p class="quiet" style="font-size:16px;max-width:34ch">Two rules for every trade-off: productivity over aesthetics, and retention over revolution.</p>
+      <figure class="illo" aria-label="Fixed from outside the lift"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="il4t"><title id="il4t">A mechanic outside a lift fixing it from their phone: the alarm on the phone turns to fixed and the lift status light turns from red to blue</title><line class="k" x1="16" y1="300" x2="404" y2="300"/><rect class="p k" x="26" y="76" width="158" height="224"/><rect class="ink" x="40" y="110" width="130" height="190"/><rect class="steel k" x="44" y="114" width="61" height="186"/><rect class="steel k" x="105" y="114" width="61" height="186"/><rect class="ink" x="83" y="82" width="44" height="18" rx="2"/><circle cx="105" cy="87" r="6"><animate attributeName="fill" values="#B4432F;#B4432F;#1C1CE6;#1C1CE6;#B4432F" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></circle><path class="tick" d="M101.5 87 l2.5 2.5 l5 -5"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></path><rect class="b k" x="150" y="66" width="18" height="12" rx="2"/><path class="arc" d="M170 65 a10 10 0 0 1 9 14"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0s" repeatCount="indefinite"/></path><path class="arc" d="M170 59.4 a18 18 0 0 1 16.2 25.2"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></path><path class="arc" d="M170 53.8 a26 26 0 0 1 23.4 36.4"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></path><path class="cable" d="M196 70 C 250 40, 300 40, 320 70"/><g transform="translate(236,300) scale(1)"><rect class="ink" x="-20" y="-62" width="16" height="58"/><rect class="ink" x="4" y="-62" width="16" height="58"/><rect class="bd" x="-23" y="-6" width="20" height="7" rx="2"/><rect class="bd" x="3" y="-6" width="20" height="7" rx="2"/><path class="b k" d="M-26 -126 Q-26 -132 -18 -132 L18 -132 Q26 -132 26 -126 L24 -60 L-24 -60 Z"/><line class="strip" x1="-25" y1="-96" x2="25" y2="-96"/><line class="strip" x1="-24" y1="-80" x2="24" y2="-80"/><line class="kw" x1="0" y1="-132" x2="0" y2="-60"/><circle class="w k" cx="0" cy="-146" r="13"/><path class="b k" d="M-14 -150 A14 13 0 0 1 14 -150 Z"/><line class="brim" x1="-18" y1="-150" x2="18" y2="-150"/><path class="w k" d="M-26 -124 L-34 -80 L-27 -78 L-20 -112 Z"/><path class="w k" d="M22 -124 L36 -98 L14 -88 L12 -95 L26 -102 L18 -114 Z"/><rect class="ink" x="4" y="-108" width="13" height="22" rx="2.5" transform="rotate(-10 10 -97)"/><rect class="screen" x="6.5" y="-105" width="8" height="15" rx="1" transform="rotate(-10 10 -97)"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></rect></g><rect class="ink" x="300" y="70" width="98" height="176" rx="14"/><rect class="w" x="307" y="84" width="84" height="150" rx="3"/><rect class="bd" x="307" y="84" width="84" height="20"/><rect class="w" x="313" y="91" width="34" height="5" opacity=".8"/><text class="lb" x="313" y="120">UNIT 67JKY</text><polyline class="beat" points="313,146 330,146 336,132 343,160 350,140 356,146 385,146"/><g><rect class="alertbg" x="313" y="170" width="72" height="18" rx="9"/><text class="lbw" x="349" y="182" text-anchor="middle">ALARM</text><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g><g opacity="0"><rect class="b" x="313" y="170" width="72" height="18" rx="9"/><text class="lbw" x="349" y="182" text-anchor="middle">FIXED</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g><rect class="b" x="313" y="200" width="72" height="24" rx="3"/><text class="lbw" x="349" y="215" text-anchor="middle">RESET</text></svg><div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div></div><figcaption class="illo-cap mono"><span>Floor 07</span><span>Fixed from outside the lift</span></figcaption></figure>
+    </div>
+    <div class="stop-body">
+
+      <article class="decision">
+        <h3>"Which lifts do I need to focus on today?"</h3>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">Before · Workplace list</span>
+          <div class="frame"><img src="img/before-workplace.jpg" alt="Old app: a long list of units, each with a grey power icon, days counter, address and small platform badges"></div>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">After · Home</span>
+          <div class="frame"><img src="img/after-dashboard.jpg" alt="OOV 2.0 home: My Dashboard with tiles for my units, uncommissioned units, open callbacks, ECO units, critical units on my route and upcoming maintenance"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>There was no one place to start the day. Maintenance, commissioning, unit details and gateway status each lived in a different corner of the app. It opened on a long unit list, with only a hamburger menu to get around.</p>
+          <p><b>After</b>I restructured the information architecture so the critical data comes first. One dashboard now brings unit health, live status and quick actions together, instead of scattered flows behind a hamburger menu.</p>
+          <p class="impact"><b>Impact</b>Core tasks are a tap away, and urgent issues stand out before anything else.</p>
+        </div>
+        <div class="explore">
+          <span class="mono label" style="color:var(--muted)">On the way there · Home screen explorations, 2024</span>
+          <div class="explore-row">
+            <figure><div class="ef"><img src="img/explore-priority.jpg" alt="Exploration: a daily overview with units sorted by priority, tabs for commissioning, callback and maintenance"></div><figcaption>Daily overview sorted by priority</figcaption></figure>
+            <figure><div class="ef"><img src="img/explore-tiles.jpg" alt="Exploration: a dashboard of tiles counting upcoming visits, callbacks, commissioning tasks and favourite units"></div><figcaption>Workload at a glance</figcaption></figure>
+            <figure><div class="ef"><img src="img/explore-unit.jpg" alt="Exploration: unit details with live door status, a heartbeat graph and connected sensors"></div><figcaption>Unit health and heartbeat</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <h3>"Did I connect this lift properly?"</h3>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">Before · Commissioning</span>
+          <div class="frame"><img src="img/before-commissioning.jpg" alt="Old commissioning screen: a search bar and a long list of unit codes and addresses"></div>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">After · Scan, don't type</span>
+          <div class="frame"><img src="img/comm-2.jpg" alt="OOV 2.0 commissioning, step 2 of 6: a progress stepper on top and a camera view to scan the gateway's QR code instead of typing the hardware ID"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>Commissioning is the process of connecting an IoT device inside the lift. It took 12+ steps across 6 screens, with hardware IDs typed in by hand, no view of progress and no early error detection.</p>
+          <p><b>After</b><span class="hl">This is the change I'm proudest of.</span> A structured six-step flow: assign the platform, scan the gateway, pick how it connects, add extra hardware, drop a pin for the lift's location, and confirm everything on one verify screen. Progress is always visible and errors are caught live, while the mechanic is still on site.</p>
+        </div>
+        <div class="explore">
+          <span class="mono label" style="color:var(--muted)">The six steps · one screen each, progress always on top</span>
+          <div class="explore-row steps6">
+            <figure><div class="ef"><img src="img/comm-1.jpg" alt="Step 1: assign platform, one option pre-selected"></div><figcaption><b>1</b> Assign platform</figcaption></figure>
+            <figure><div class="ef"><img src="img/comm-2.jpg" alt="Step 2: scan the gateway QR code"></div><figcaption><b>2</b> Scan the gateway</figcaption></figure>
+            <figure><div class="ef"><img src="img/comm-3.jpg" alt="Step 3: choose interface type, SVT, CAN or sensors only"></div><figcaption><b>3</b> Choose connectivity</figcaption></figure>
+            <figure><div class="ef"><img src="img/comm-4.jpg" alt="Step 4: yes or no questions for additional hardware such as a smartscreen"></div><figcaption><b>4</b> Add extra hardware</figcaption></figure>
+            <figure><div class="ef"><img src="img/comm-5.jpg" alt="Step 5: map with a movable pin to set the hoistway location"></div><figcaption><b>5</b> Pin the location</figcaption></figure>
+            <figure><div class="ef"><img src="img/comm-6.jpg" alt="Step 6: final verification summary with green checks for gateway and hoistway location"></div><figcaption><b>6</b> Verify and close</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <h3>"What do I fix first?"</h3>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">Before · Guided maintenance</span>
+          <div class="frame"><img src="img/before-gm-1.jpg" alt="Old guided maintenance: unit detail on top, then a collapsed list of tasks like Check Door, Governor Maintenance and Clearance, each with the same orange warning icon"></div>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <span class="mono label">After · Guided maintenance</span>
+          <div class="frame"><img src="img/after-gm-1.jpg" alt="OOV 2.0 unit details: live lift status on top, then Tasks, Components and Data tabs, with task cards like Check Brake showing a short description and a More Details link"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>Every task looked equally urgent, flagged with the same orange warning in a collapsed list. To understand one, the mechanic had to read through paragraphs of sensor counts. Giving feedback meant answering a long list of yes/no questions.</p>
+          <p><b>After</b>The lift's status is now visible at the top, and every task says in one plain line what's wrong. Opening it walks the mechanic through the fix step by step, with photos to compare against and a tick for each step, so the next action is always clear.</p>
+        </div>
+        <div class="explore">
+          <span class="mono label" style="color:var(--muted)">The old flow · no cue for what to do next</span>
+          <div class="explore-row">
+            <figure><div class="ef"><img src="img/before-gm-1.jpg" alt="Old flow, screen 1: task list where every task has the same warning icon"></div><figcaption>Every task flagged the same way</figcaption></figure>
+            <figure><div class="ef"><img src="img/before-gm-2.jpg" alt="Old flow, screen 2: paragraphs of sensor and OP mode data, such as DTC counts and unhealthy days"></div><figcaption>Raw sensor data to decode</figcaption></figure>
+            <figure><div class="ef"><img src="img/before-gm-3.jpg" alt="Old flow, screen 3: a yes/no checklist about the battery and whether the issue is fixed"></div><figcaption>A long yes/no feedback form</figcaption></figure>
+          </div>
+          <span class="mono label" style="color:var(--blue);margin-top:8px">The new flow · visibility of system status</span>
+          <div class="explore-row">
+            <figure><div class="ef"><img src="img/after-gm-1.jpg" alt="New flow, screen 1: task cards with a one-line description each"></div><figcaption>One clear line per task</figcaption></figure>
+            <figure><div class="ef"><img src="img/after-gm-2.jpg" alt="New flow, screen 2: Check Brake instructions, each step with a tick box and a reference photo"></div><figcaption>Step by step, with photos</figcaption></figure>
+            <figure><div class="ef"><img src="img/after-gm-3.jpg" alt="New flow, screen 3: the mechanic rates whether the guidance helped, with thumbs up or down and an optional comment"></div><figcaption>Feedback: did the guidance help?</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <h3>"How do you get engineers to buy into a design decision?"</h3>
+        <div class="copy">
+          <p><b>The problem</b>Early on, my reasoning wasn't landing. PMs and devs think in terms of effort, risk and what users will notice, and design vocabulary alone didn't speak to any of that. Good ideas were getting set aside for whatever already made sense to the team.</p>
+          <p><b>What changed</b>I started walking the talk: solid reasoning tied to the mechanic's task, examples from other apps, and a quick build showing the difference instead of describing it. Replacing four small icons on every row with one menu was the first change that landed this way. Once the team could see the difference, they took the reasoning seriously.</p>
+          <p class="impact"><b>Impact</b>I now reason every element in a design, and design reviews became a shared conversation instead of a negotiation.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- outcomes -->
+<section class="stop" id="outcomes" data-floor="07">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 07b · Outcomes</span>
+      <h2>So, did it work?</h2>
+    </div>
+    <div class="stop-body">
+      <div class="nums">
+        <div><span class="big">12+ → 6</span><p>Commissioning steps, with errors caught on site instead of after install.</p><span class="how">Counted across the old and new commissioning flows</span></div>
+        <div><span class="big">40%</span><p>Faster task completion.</p><span class="how">Measured in user testing</span></div>
+        <div><span class="big">40%</span><p>Fewer support tickets.</p><span class="how">From OTIS's ticket support system, before vs after</span></div>
+      </div>
+      <div class="prose">
+        <p>The change I see most clearly is how we worked. <span class="hl">Design went from an afterthought to part of most roadmap and feature discussions.</span> The team grew from 1 designer to 6. And the excitement around OOV's transformation spread to the other app teams on the account, who started asking for designers too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 years -->
+<section class="stop" id="future" data-floor="07">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span>Floor 07c · What's next</span>
+      <h2>Designing for the next 10 years, not the next release</h2>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>I ran brainstorms with PMs, developers and the solution architect on one question: how would mechanics want to work in 10 years? None of these ideas shipped while I was there, but <span class="hl">they shaped how we built OOV 2.0</span>.</p>
+      </div>
+      <div class="rows">
+        <div><h3>Help diagnosing a fault</h3><p>Suggest the likely cause from the lift's heartbeat and fault history.<span class="from">Lives in: guided maintenance</span></p></div>
+        <div><h3>Hands-free help on site</h3><p>Voice reads out the next step while hands are busy with tools.<span class="from">Lives in: the step-by-step flows</span></p></div>
+        <div><h3>The app plans the day</h3><p>Suggest a route by urgency, location and pending tasks.<span class="from">Lives in: the dashboard</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" id="learned" data-floor="08">
+  <div class="wrap">
+    <span class="mono">Floor 08 · What it taught me</span>
+    <h2 style="margin-top:18px">What did I learn <em>at OTIS?</em></h2>
+    <div class="band-grid band-4">
+      <div class="lesson">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><circle cx="16" cy="28" r="8" fill="#fff"/><circle cx="40" cy="28" r="8" fill="#0E0E8C"/><path d="M24 28h8" stroke="#fff" stroke-width="2"/></svg>
+        <h3>Thinking in systems</h3>
+        <p>Most pain on the phone started backstage, like lat-long coming straight from the gateway. Fixing the service behind the screen fixed many screens at once.</p>
+      </div>
+      <div class="lesson">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#0E0E8C"/><path d="M22 18a12 12 0 0 0 0 20" stroke="#fff" stroke-width="2" fill="none"/><rect x="28" y="24" width="7" height="2.5" rx="1.2" fill="#fff"/><rect x="28" y="31" width="7" height="2.5" rx="1.2" fill="#fff"/></svg>
+        <h3>Bringing people along</h3>
+        <p>My early ideas got rejected. Concept screens, real examples and quick builds moved PMs and devs further than arguments, and their knowledge of the business and tech made the design better.</p>
+      </div>
+      <div class="lesson">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 44 L28 8 L48 44 Z" fill="none" stroke="#fff" stroke-width="2"/><rect x="20" y="30" width="16" height="14" fill="#0E0E8C"/></svg>
+        <h3>Retention over revolution</h3>
+        <p>With 50,000+ users and a tight release cycle, I kept what mechanics already knew and changed only what slowed them down.</p>
+      </div>
+      <div class="lesson">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/><circle cx="28" cy="28" r="5" fill="#fff"/></svg>
+        <h3>What I'd do differently</h3>
+        <p>Spend time with mechanics in the field. City managers and UAT got us far, but a proxy filters what you hear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" data-floor="08">
+  <div class="wrap stop-grid">
+    <div class="stop-head"><span class="mono"><span class="dot"></span>8th floor · Last stop</span></div>
+    <div class="stop-body">
+      <p class="big-line">One of the PMs once called design "copy-paste work". By the end, design was in the room when the <em>roadmap</em> was decided.</p>
+      <div class="prose">
+        <p>Understanding the objective of the product and the complex digital landscape around it is what helped me contribute. I learned to get the best out of the product and the developers, and to rise above the feeling that they didn't take me seriously. That made me a designer who doesn't just make things look pretty, but <span class="hl">makes the product better</span>. And that's what we're here for, right?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-next" aria-label="Next case study">
+  <div class="sg-in">
+    <div class="sg-file sg-sw">
+      <a class="sg-tab" href="../sleepwell/index.html" tabindex="-1" aria-hidden="true"><span class="sg-n">( 02 )</span> Next file</a>
+      <a class="sg-sheet" href="../sleepwell/index.html"><span><span class="sg-k">Sleepwell · omnichannel retail</span><span class="sg-t">Helping people find their way to <em>better sleep</em>, online and in store</span></span><span class="sg-go" aria-hidden="true">→</span></a>
+    </div>
+    <a class="sg-all" href="../index.html#work">← All work</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span class="mono">Otis ONE View · 2023 to 2025</span><a class="mono" href="#how">Back to the start ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('flagToggle');
+  function set(clean){document.body.classList.toggle('clean',clean);btn.textContent=clean?'Show draft notes':'Hide draft notes';btn.setAttribute('aria-pressed',String(clean));}
+  var saved=false;try{saved=localStorage.getItem('oov-clean')==='1'}catch(e){}
+  set(saved);
+  btn.addEventListener('click',function(){var c=!document.body.classList.contains('clean');set(c);try{localStorage.setItem('oov-clean',c?'1':'0')}catch(e){}});
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+'%';}
+  document.addEventListener('scroll',prog,{passive:true});prog();
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.querySelectorAll('svg.il').forEach(function(s){ try{ s.pauseAnimations(); }catch(e){} }); }
+
+  /* ---- sound: synthesised, off until the visitor turns it on ---- */
+  var ctx = null, soundOn = false;
+  function audio(){
+    if (!ctx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, start, dur, vol){
+    var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain(), o2 = a.createOscillator(), g2 = a.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2.76; // bell partial
+    var t = a.currentTime + start;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vol * 0.18, t + 0.01); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.4);
+    o.connect(g).connect(a.destination); o2.connect(g2).connect(a.destination);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function ding(){ if (!soundOn) return; tone(1318.5, 0, 1.1, 0.07); tone(1046.5, 0.22, 1.4, 0.06); }
+  function whoosh(){
+    if (!soundOn) return; var a = audio(); if (!a) return;
+    var len = Math.floor(a.sampleRate * 1.0), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = a.createBufferSource(); src.buffer = buf;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    var g = a.createGain(), t = a.currentTime;
+    bp.frequency.setValueAtTime(400, t); bp.frequency.linearRampToValueAtTime(1100, t + 0.9);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035, t + 0.25); g.gain.linearRampToValueAtTime(0.0001, t + 1.0);
+    src.connect(bp).connect(g).connect(a.destination); src.start(t); src.stop(t + 1.05);
+  }
+
+  /* ---- lobby doors ---- */
+  var lobby = document.getElementById('lobby');
+  if (lobby) {
+    var seen = false; try { seen = sessionStorage.getItem('oov-lobby') === '1'; } catch(e){}
+    if (seen || reduce) { lobby.classList.add('gone'); }
+    else {
+      try { sessionStorage.setItem('oov-lobby', '1'); } catch(e){}
+      setTimeout(function(){ lobby.classList.add('open'); }, 700);
+      setTimeout(function(){ lobby.classList.add('gone'); }, 2300);
+    }
+  }
+
+  /* ---- doors on each illustration ---- */
+  var illos = document.querySelectorAll('.illo');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('open'); whoosh(); io.unobserve(e.target); } });
+    }, { threshold: 0.45 });
+    illos.forEach(function(el){ io.observe(el); });
+  } else { illos.forEach(function(el){ el.classList.add('open'); }); }
+
+  /* ---- floor indicator ---- */
+  var panel = document.getElementById('liftPanel');
+  if (!panel) return;
+  var num = panel.querySelector('.lp-num'), arrow = panel.querySelector('.lp-arrow');
+  var btns = panel.querySelectorAll('ol button');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-floor]'));
+  var current = null, lastY = window.scrollY, settle = null, first = true;
+  function setFloor(fl){
+    if (fl === current) return;
+    current = fl;
+    num.textContent = fl;
+    btns.forEach(function(b){ b.setAttribute('aria-current', String(b.getAttribute('data-go') === fl)); });
+    clearTimeout(settle);
+    if (first) { first = false; return; }
+    settle = setTimeout(ding, 260);
+  }
+  function check(){
+    var mid = window.innerHeight * 0.45, fl = sections.length ? sections[0].getAttribute('data-floor') : 'G';
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.top <= mid) fl = sections[i].getAttribute('data-floor');
+    }
+    var y = window.scrollY;
+    if (y !== lastY) arrow.classList.toggle('down', y < lastY);
+    lastY = y;
+    setFloor(fl);
+  }
+  document.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var go = b.getAttribute('data-go');
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getAttribute('data-floor') === go) { sections[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); break; }
+      }
+    });
+  });
+  var sb = panel.querySelector('.lp-sound');
+  sb.addEventListener('click', function(){
+    soundOn = !soundOn;
+    sb.setAttribute('aria-pressed', String(soundOn));
+    sb.setAttribute('aria-label', soundOn ? 'Turn lift sounds off' : 'Turn lift sounds on');
+    if (soundOn) { audio(); ding(); }
+  });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shagun Gupta · Portfolio</title>
+<meta name="claude:search" content="A minimal designer portfolio landing page on a warm paper ground: a short serif statement with hand-drawn marks, then two coloured case study files that stack into a pile as you scroll, each landing on the one before while its tab stays in view. Each file has, one line, three screenshots and a view button. A short about-me and contact block sits between the statement and the files. Like a studio showreel strip or project carousel.">
+<meta name="description" content="Shagun Gupta, senior product designer in New Delhi. I design the system behind the screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Roboto:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* VOICE  quiet and confident: say little, let the two projects carry it
+   IDEA   a showreel strip of project files you swipe through
+   PICTURE two big folder cards in each case study's own colour, with real screens on them
+   COLOUR paper and ink, Otis blue, Sleepwell blue to purple
+   TYPE   Newsreader display, Roboto text; LAYOUT short intro, card strip, slim footer */
+:root{color-scheme:light;--paper:#F6F4EF;--ink:#141413;--muted:#625F58;--rule:#DFDBD2;--otis:#1C1CE6;--pu:#8A4D9E;
+  --display:"Newsreader",Georgia,serif;--sans:"Roboto","Helvetica Neue",Arial,sans-serif;--wrap:1240px;--pad:max(24px,calc((100vw - var(--wrap))/2 + 24px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--otis);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}:root{--pad:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a class="sg-home" href="index.html"><b>Shagun Gupta</b><span class="sg-crumb">Product &amp; service design</span></a>
+    <nav class="sg-nav" aria-label="Main"><a href="#work">Work</a><a href="resume.pdf" target="_blank" rel="noopener" class="sg-hide-s">Resume ↗</a><a href="#about" class="sg-pill">Say hello</a></nav>
+  </div>
+</header>
+
+<style>
+.intro{padding:clamp(24px,3.4vw,48px) 0 clamp(24px,2.6vw,32px)}
+.intro .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.lab{font-size:13px;color:var(--muted);margin-bottom:14px}
+h1{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 60;font-size:clamp(34px,4.2vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0;max-width:15ch}
+.mk{position:relative;display:inline-block;white-space:nowrap}
+.mk svg{position:absolute;pointer-events:none;overflow:visible}
+.mk path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,0,.3,1) .3s forwards}
+.mk-c svg{left:-8%;top:0;width:116%;height:118%}
+.mk-c path{stroke:var(--otis);stroke-width:2.4}
+.mk-u svg{left:-2%;width:104%;bottom:-.14em;height:.3em}
+.mk-u path{stroke:var(--pu);stroke-width:2.6;animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mk path{stroke-dashoffset:0}}
+.side{font-size:15px;color:var(--muted);max-width:30ch;text-align:right}
+.side b{color:var(--ink);font-weight:500}
+@media (max-width:700px){.side{text-align:left}}
+</style>
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <p class="lab">Selected work</p>
+      <h1>I design the <span class="mk mk-c">system<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58,12 C110,2 186,10 192,38 C198,66 120,78 70,74 C22,70 4,54 8,36 C12,18 52,8 104,8 C140,8 168,14 176,20"/></svg></span> behind the <span class="mk mk-u">screen<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4,12 C24,4 40,18 62,11 C84,4 100,18 124,10 C146,3 164,17 196,8"/></svg></span>.</h1>
+    </div>
+    <p class="side"><b>Senior product designer</b>, 4 years, <span style="white-space:nowrap">New Delhi</span>.</p>
+  </div>
+</section>
+
+<style>
+.about{padding:0 0 clamp(36px,4vw,56px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.about .in{grid-column:1/-1;border-top:1px solid var(--rule)}
+.about p.me{font-family:var(--display);font-size:clamp(21px,2vw,26px);line-height:1.38;letter-spacing:-.01em;max-width:34ch}
+.links{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:15px}
+.links .mail{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;text-decoration-thickness:1px;text-underline-offset:6px}
+.links .row{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted)}
+.links .row a{white-space:nowrap}
+@media (max-width:760px){.about .wrap{grid-template-columns:1fr}.links{align-items:flex-start}}
+</style>
+<section class="about" id="about"><span id="contact"></span>
+  <div class="wrap">
+    <span class="in" aria-hidden="true"></span>
+    <p class="me">I'm Shagun. I've designed across field service, B2B and D2C: Otis ONE View at LTIMindtree, then Sleepwell and other brands at Think Design Collaborative.</p>
+    <div class="links">
+      <a class="mail" href="mailto:shagunxdesign@gmail.com">shagunxdesign@gmail.com</a>
+      <span class="row"><a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.pile{padding-top:6px;padding-bottom:96px}
+.file{display:flex;flex-direction:column;margin-top:0!important}
+.file .sg-tab{align-self:flex-start;font-family:var(--sans);font-weight:500;font-size:14px}
+.file .sg-tab:hover{filter:brightness(1.08)}
+.file + .file{margin-top:56px!important}
+.file + .file .sg-sheet{box-shadow:0 -18px 40px -22px rgba(0,0,0,.35),0 24px 50px -36px rgba(0,0,0,.5)}
+/* the pile: as you scroll, each file slides up and lands on the one before, whose tab stays in view */
+@media (min-width:761px) and (min-height:700px){
+  .pile .hint{display:flex}
+  .file{position:sticky;top:calc(18px + var(--i) * 54px)}
+  .deck{padding-bottom:12px}
+}
+.hint{display:none;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:0 0 18px}
+.hint i{display:inline-block;width:1.5px;height:22px;background:var(--muted);position:relative;font-style:normal}
+.hint i::after{content:"";position:absolute;left:-3.5px;bottom:0;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.file .sg-sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(20px,3vw,40px);border-radius:0 22px 22px 22px;padding:clamp(24px,3.4vw,44px);min-height:min(480px,64vh);overflow:hidden;text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.12) inset,0 24px 50px -36px rgba(0,0,0,.5)}
+.file .txt{display:flex;flex-direction:column;gap:14px}
+.file .k{font-size:13.5px;font-weight:500;opacity:.85}
+.file h2{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 60;font-size:clamp(30px,3.4vw,46px);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.file h2 em{font-style:italic}
+.file .one{font-size:16px;line-height:1.5;opacity:.92;max-width:36ch}
+.file .stat{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.4)}
+.file .stat b{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.03em;white-space:nowrap}
+.file .stat span{font-size:14px;opacity:.88}
+.file .view{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--ink);color:#fff;border-radius:99px;padding:12px 18px;font-size:14px;font-weight:500;transition:transform .25s}
+.file .sg-sheet:hover .view{transform:translateX(4px)}
+.file .num{position:absolute;top:clamp(20px,3vw,36px);right:clamp(24px,3.4vw,44px);font-size:15px;opacity:.75}
+.shots{display:flex;gap:12px;align-items:flex-end;align-self:end;justify-content:flex-end;margin-bottom:-8px}
+.shots .s{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -22px rgba(0,0,0,.55);transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.shots img{width:100%;height:100%;object-fit:cover;object-position:top}
+.otis .shots .s{flex:0 0 30%;aspect-ratio:9/17}
+.sg-sheet:hover .shots .s:nth-child(1){transform:translateY(-6px) rotate(-2deg)}
+.sg-sheet:hover .shots .s:nth-child(2){transform:translateY(-14px)}
+.sg-sheet:hover .shots .s:nth-child(3){transform:translateY(-6px) rotate(2deg)}
+.sw .shots{display:grid;grid-template-columns:1.5fr 1fr;width:100%}
+.sw .shots .s:nth-child(1){grid-row:1 / 3;aspect-ratio:4/5}
+.sw .shots .s:nth-child(2),.sw .shots .s:nth-child(3){aspect-ratio:4/3}
+.t-sw{margin-left:min(250px,44%)}
+.cursor{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;font-weight:500;border-radius:99px;padding:9px 14px;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .2s}
+.cursor.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (max-width:760px){.file .sg-sheet{grid-template-columns:1fr;min-height:0}.shots{justify-content:flex-start}.file .num{display:none}.file .sg-tab{font-size:13px;padding:12px 16px 10px}.file .sg-tab .sg-n{display:none}.t-sw{margin-left:min(170px,46%)}}
+</style>
+<section class="pile" id="work" aria-label="Case studies">
+  <div class="wrap">
+    <div class="deck">
+
+      <article class="file sg-file sg-otis otis" id="f-otis" style="--i:0">
+        <a class="sg-tab" href="otis/index.html" tabindex="-1" aria-hidden="true"><span class="sg-n">( 01 )</span> Otis ONE View</a>
+        <a class="sg-sheet" href="otis/index.html">
+          <span class="num" aria-hidden="true">2023 to 2025</span>
+          <span class="txt">
+            <span class="k">Field service · LTIMindtree for OTIS</span>
+            <h2>Fixing elevators <em>remotely</em>, so fewer problems need a trip</h2>
+            <span class="one">Redesigning the app 50,000+ mechanics use to look after OTIS lifts, starting from the service behind it.</span>
+            <span class="stat"><b>12+ → 6</b><span>steps to connect a lift</span></span>
+            <span class="view">View case study <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="shots" aria-hidden="true">
+            <span class="s"><img src="otis/img/after-dashboard.jpg" alt="" loading="lazy"></span>
+            <span class="s"><img src="otis/img/comm-2.jpg" alt="" loading="lazy"></span>
+            <span class="s"><img src="otis/img/after-gm-2.jpg" alt="" loading="lazy"></span>
+          </span>
+        </a>
+      </article>
+
+      <article class="file sg-file sg-sw sw" id="f-sw" style="--i:1">
+        <a class="sg-tab t-sw" href="sleepwell/index.html" tabindex="-1" aria-hidden="true"><span class="sg-n">( 02 )</span> Sleepwell</a>
+        <a class="sg-sheet" href="sleepwell/index.html">
+          <span class="num" aria-hidden="true">2026</span>
+          <span class="txt">
+            <span class="k">Omnichannel retail · Think Design for Sheela Foam</span>
+            <h2>Helping people find their way to <em>better sleep</em>, online and in store</h2>
+            <span class="one">The brief said push people to stores. I reframed it so the website and the stores both sell.</span>
+            <span class="stat"><b>9th → 2nd</b><span>scroll where you first see a mattress</span></span>
+            <span class="view">View case study <span aria-hidden="true">→</span></span>
+          </span>
+          <span class="shots" aria-hidden="true">
+            <span class="s"><img src="sleepwell/img/home-top.webp" alt="" loading="lazy"></span>
+            <span class="s"><img src="sleepwell/img/pdp-store-story.webp" alt="" loading="lazy"></span>
+            <span class="s"><img src="sleepwell/img/compare.webp" alt="" loading="lazy"></span>
+          </span>
+        </a>
+      </article>
+
+    </div>
+  </div>
+  <span class="cursor" id="cursor" aria-hidden="true">View case study →</span>
+</section>
+
+
+
+<script>
+{
+  const cursor = document.getElementById('cursor');
+  if (matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.file .sg-sheet').forEach(sh => {
+      sh.addEventListener('pointermove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('on'); });
+      sh.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+    });
+    addEventListener('scroll', () => cursor.classList.remove('on'), {passive: true});
+  }
+}
+</script>
+</body>
+</html>

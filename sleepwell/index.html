@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sleepwell · Shagun Gupta</title>
+<meta name="claude:search" content="A long-form design case study about redesigning a mattress brand's website so that both the online shop and the physical stores sell, told like a night's sleep from 10 PM to 7 AM. Research, service blueprint, before and after screens, trade-offs and outcomes on a paper ground with blue and purple light fields.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Roboto:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Portfolio system (shared with the Otis case study): paper ground, Inter Tight + Newsreader + JetBrains Mono,
+   question-led stops, heading left / story right, thin rules. This study's own voice: Sleepwell Blue leads,
+   Purple supports, grainy blue-to-purple light fields, and a night clock that runs 10 PM to 7 AM as you scroll. */
+:root{
+  --paper:#F6F4EF;--paper-2:#EFECE5;--ink:#141413;--muted:#625F58;--body-ink:#272622;--rule:#DFDBD2;
+  --blue:#0077C1;--blue-deep:#003E6B;--purple:#8A4D9E;--purple-soft:#E9DCF0;--sky:#DCEBF7;
+  --on-dark:#FFFFFF;--on-dark-soft:#CFE3F4;
+  --flag-bg:#FFF1A8;--flag-ink:#5A4A00;--bad:#B4432F;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:600px){.wrap{padding-left:16px;padding-right:16px}body{font-size:18px}}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1 em,h2 em,.big-line em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+p{margin:0}
+.prose{display:flex;flex-direction:column;gap:20px;max-width:62ch;color:var(--body-ink)}
+.prose strong{color:var(--ink);font-weight:600}
+.hl{background:linear-gradient(transparent 52%,rgba(0,119,193,.16) 52%);color:var(--blue);font-weight:600;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.p{background:linear-gradient(transparent 52%,rgba(138,77,158,.16) 52%);color:var(--purple)}
+.quiet{color:var(--muted)}
+.dot{width:6px;height:6px;background:var(--blue);display:inline-block;border-radius:50%}
+
+/* draft flags, as in the portfolio */
+.flag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--flag-bg);color:var(--flag-ink);padding:1px 6px;border-radius:3px;text-transform:uppercase}
+.draftnote{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--flag-bg);color:var(--flag-ink);padding:12px 14px;border-radius:4px;max-width:70ch}
+.draftnote b{display:block;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+body.clean .flag,body.clean .draftnote{display:none}
+
+/* grain light fields */
+.field{position:relative;isolation:isolate;color:var(--on-dark);background:
+  radial-gradient(55% 75% at 12% 20%,rgba(78,182,240,.95),transparent 62%),
+  radial-gradient(45% 70% at 70% 80%,rgba(138,77,158,.95),transparent 66%),
+  radial-gradient(40% 55% at 92% 12%,rgba(233,238,246,.9),transparent 60%),
+  radial-gradient(60% 80% at 40% 110%,rgba(0,62,107,.9),transparent 70%),
+  #0077C1}
+.field::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);opacity:.32;mix-blend-mode:overlay;pointer-events:none}
+.field.alt{background:
+  radial-gradient(50% 70% at 85% 25%,rgba(138,77,158,.95),transparent 64%),
+  radial-gradient(55% 80% at 15% 85%,rgba(78,182,240,.9),transparent 62%),
+  radial-gradient(45% 60% at 50% 0%,rgba(0,62,107,.85),transparent 70%),
+  #0069AB}
+.mist{position:relative;isolation:isolate;background:
+  radial-gradient(50% 70% at 8% 10%,rgba(0,119,193,.16),transparent 70%),
+  radial-gradient(45% 65% at 95% 90%,rgba(138,77,158,.16),transparent 70%),
+  var(--paper)}
+.mist::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);opacity:.18;mix-blend-mode:multiply;pointer-events:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:-.01em}
+.brand .dot{border-radius:0}
+.top .crumbs{color:var(--muted)}
+.toggle{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--rule);color:var(--ink);padding:7px 10px;border-radius:3px;cursor:pointer}
+.toggle:hover{border-color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--purple))}
+@media (max-width:640px){.top .crumbs{display:none}}
+
+/* hero */
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.hero-main{padding-block:88px 64px;padding-right:48px;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(44px,6.6vw,88px);line-height:.98;letter-spacing:-.04em}
+.hero h1 em{color:var(--blue)}
+.hero h1 em.p{color:var(--purple)}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.lede{font-size:20px;max-width:48ch;color:var(--body-ink)}
+.hint{color:var(--muted);display:flex;gap:10px;align-items:flex-start;line-height:1.6;max-width:56ch}
+.hint .dot{flex:none;margin-top:6px}
+.hero-meta{border-left:1px solid var(--rule);padding:88px 0 40px 24px}
+.hero-meta dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.hero-meta dt{color:var(--muted);margin-bottom:4px}
+.hero-meta dd{margin:0;font-family:var(--display);font-size:15px;line-height:1.35}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-main{padding:56px 0 32px}
+  .hero-meta{border-left:0;border-top:1px solid var(--rule);padding:24px 0 40px}
+  .hero-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+}
+
+/* hero light field: the two channels */
+.split{min-height:clamp(320px,42vw,500px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-bottom:1px solid var(--rule)}
+.split > div{position:relative;padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.split .q1{border-right:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55)}
+.split .q2{border-bottom:1px solid rgba(255,255,255,.55)}
+.split .q3{border-right:1px solid rgba(255,255,255,.55);justify-content:flex-end}
+.split .q4{justify-content:flex-end;align-items:flex-end;text-align:right}
+.split .mono{color:var(--on-dark-soft)}
+.split .word{font-family:var(--display);font-weight:400;font-size:clamp(44px,8vw,120px);line-height:.9;letter-spacing:-.045em}
+.split .q4 .word{font-family:var(--serif);font-style:italic;letter-spacing:-.03em}
+.split p{font-family:var(--display);font-size:15px;line-height:1.4;max-width:30ch;color:var(--on-dark-soft)}
+.node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(76px,9vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.node::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+@media (prefers-reduced-motion:no-preference){.node::before{animation:breathe 5s ease-in-out infinite}}
+@keyframes breathe{50%{transform:scale(1.14);opacity:.2}}
+.split-wrap{position:relative}
+@media (max-width:600px){.split p{display:none}.split{min-height:300px}}
+
+/* journey index */
+.index{border-bottom:1px solid var(--rule)}
+.index ol{list-style:none;margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 28px}
+.index a{display:flex;gap:12px;text-decoration:none;align-items:baseline;font-family:var(--display);font-size:15px;line-height:1.3}
+.index a span{color:var(--muted);flex:none}
+.index a:hover{color:var(--blue)}
+@media (max-width:960px){.index ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.index ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* stops */
+.stop{position:relative;padding-block:136px}
+.stop + .stop{border-top:1px solid var(--rule)}
+.stop-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 80px}
+.stop-head{display:flex;flex-direction:column;gap:22px}
+.stop-head > .mono{color:var(--muted);display:flex;align-items:center;gap:10px}
+.stop-head > .mono .t{color:var(--blue)}
+.stop h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
+.stop h2 em{color:var(--blue)}
+.stop-body{display:flex;flex-direction:column;gap:56px;min-width:0}
+@media (min-width:861px){.stop-head.sticky{position:sticky;top:96px;align-self:start}}
+@media (max-width:860px){.stop{padding-block:88px}.stop-grid{grid-template-columns:1fr;gap:36px}.stop-body{gap:44px}}
+@media (max-width:600px){.stop{padding-block:72px}}
+
+/* components */
+.stat{display:flex;align-items:center;gap:24px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.stat-num{font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,112px);line-height:.9;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat-num.p{color:var(--purple)}
+.stat p{flex:1 1 220px;min-width:0;font-size:17px;color:var(--body-ink)}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.points li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.points .pn{font-family:var(--mono);font-size:11px;color:var(--blue);border:1px solid var(--blue);width:22px;height:22px;display:grid;place-items:center;margin-top:5px;border-radius:50%}
+.points p{font-size:18px}
+.quote{margin:8px 0;border-left:2px solid var(--purple);padding:4px 0 4px 20px;font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.02em;max-width:32ch}
+.quote cite{display:block;font-style:normal;margin-top:12px;color:var(--muted)}
+
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.quad > div{padding:24px 20px 4px 0;display:flex;flex-direction:column;gap:10px}
+.quad > div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.quad .n{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--rule);width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.quad h3{font-size:17px;letter-spacing:-.01em}
+.quad p{font-size:16px;color:#4A4842;line-height:1.5}
+.quad.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.quad > div:nth-child(3){padding-left:0;border-left:0}.quad>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:560px){.quad,.quad.two-up{grid-template-columns:1fr}.quad>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.quad>div{padding:16px 0}}
+
+/* diverge / converge */
+.funnel{margin:0}
+.funnel svg{width:100%;height:auto;display:block}
+.funnel figcaption{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted)}
+
+/* persona cards */
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);background:#fff}
+.person{padding:20px 18px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.person:nth-child(2n){border-right:0}
+.person:nth-last-child(-n+2){border-bottom:0}
+.person .src{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.person h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.person p{font-size:16px;color:#4A4842;line-height:1.5}
+.person .say{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-style:italic;color:var(--purple);font-size:16.5px}
+.people-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--ink);color:var(--paper);grid-column:1/-1}
+@media (max-width:560px){.people{grid-template-columns:1fr}.person{border-right:0}.person:nth-last-child(2){border-bottom:1px solid var(--rule)}}
+
+/* insights on mist */
+.insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.insight{padding:24px 24px 26px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.insight:nth-child(2n){padding-left:24px;border-left:1px solid var(--rule)}
+.insight .num{font-family:var(--display);font-size:44px;line-height:1;letter-spacing:-.04em;color:var(--purple)}
+.insight:nth-child(odd) .num{color:var(--blue)}
+.insight h3{font-size:21px;line-height:1.2;letter-spacing:-.015em}
+.insight p{font-size:16.5px;color:#4A4842;line-height:1.5}
+.insight .so{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-size:16.5px;color:var(--blue)}
+.insight .so::before{content:"→ ";font-family:var(--mono)}
+@media (max-width:640px){.insights{grid-template-columns:1fr}.insight:nth-child(2n){padding-left:0;border-left:0}}
+
+/* tables */
+.tbl{border-top:1px solid var(--ink)}
+.tbl table{width:100%;border-collapse:collapse;font-family:var(--display);font-size:15.5px;line-height:1.45}
+.tbl th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td{vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);color:#3b3a36}
+.tbl td:last-child{color:var(--blue);font-weight:500}
+.tbl td:first-child{color:var(--ink)}
+.tbl.plain td:last-child{color:#3b3a36;font-weight:400}
+@media (max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}}
+
+/* blueprint */
+.bp-wrap{margin-top:72px}
+.bp-caption{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;color:var(--muted)}
+.bp-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bp-legend > span{white-space:nowrap}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:8px}
+.lg-on{background:var(--sky);border:1px solid var(--blue)}.lg-st{background:var(--purple-soft);border:1px solid var(--purple)}.lg-pain{background:var(--bad)}.lg-fix{background:var(--blue)}
+.bp-scroll{overflow-x:auto;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.bp{display:grid;grid-template-columns:140px repeat(4,minmax(190px,1fr));gap:10px 14px;padding:22px;min-width:980px;font-family:var(--display);font-size:14px;line-height:1.4}
+.bp > div{padding:14px;border-radius:6px}
+.bp .lane{position:sticky;left:-22px;z-index:1;background:#fff;box-shadow:-22px 0 0 #fff;padding:14px 8px 14px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);line-height:1.4}
+.bp .lane small{display:block;font-size:9.5px;color:var(--muted);margin-bottom:4px}
+.bp .stage{position:relative;background:var(--ink);color:#fff;font-size:15px;font-weight:500;padding:12px 14px 14px}
+.bp .stage small{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);font-family:var(--mono);font-size:10.5px;margin-bottom:10px;font-weight:400}
+.bp .stage:not(:nth-child(5))::after{content:"";position:absolute;right:-15px;top:50%;width:16px;height:2px;background:var(--blue)}
+.bp .c-do{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.bp .c-on{background:var(--sky)}
+.bp .c-st{background:var(--purple-soft)}
+.bp .c-sys{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(20,20,19,.03) 6px 7px);box-shadow:inset 0 0 0 1px #B9B4A8;font-family:var(--mono);font-size:12px;line-height:1.5;color:#3E3C37}
+.bp .lane-on{color:var(--blue)}.bp .lane-st{color:var(--purple)}.bp .lane-pain{color:var(--bad)}.bp .lane-fix{color:var(--blue)}
+.bp .line{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:4px 0;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.bp .line::after{content:"";flex:1;border-top:1.5px dashed var(--purple);opacity:.6}
+.bp .pain{background:rgba(180,67,47,.08);color:#8E2F1F}
+.bp .pain::before{content:"✕";display:block;width:18px;height:18px;margin-bottom:6px;border-radius:50%;background:var(--bad);color:#fff;font-family:var(--mono);font-size:10px;line-height:18px;text-align:center}
+.bp .fix{background:var(--blue);color:#fff;font-weight:500}
+.bp .fix::before{content:"↑ ";color:var(--on-dark-soft)}
+.bp .handover{grid-column:2/-1;background:transparent;border:1px dashed var(--purple);color:var(--purple);text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;padding:10px}
+.bp-note{margin-top:14px;font-size:16.5px;color:var(--muted);max-width:70ch}
+@media (min-width:1300px){.bp-scrollhint{display:none}}
+
+/* decisions with screens */
+.decision{display:flex;flex-direction:column;gap:28px;padding-top:72px;border-top:1px solid var(--rule)}
+.decision:first-child{border-top:0;padding-top:0}
+.decision h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.decision .copy{display:flex;flex-direction:column;gap:18px;max-width:62ch;color:var(--body-ink)}
+.decision .copy b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.decision .copy p.impact{font-family:var(--display);font-size:clamp(20px,2.2vw,24px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.decision .copy p.impact b{color:var(--blue);margin-bottom:8px}
+.decision .copy p.impact b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:1px}
+.shot{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.shot .label{color:var(--muted)}
+.screen{background:var(--paper-2);padding:clamp(12px,2.4vw,28px);overflow:hidden}
+.screen img{width:100%;height:auto;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.4)}
+.screen.blue{background:linear-gradient(160deg,var(--sky),#EEF2F8 55%,var(--purple-soft))}
+.screen.tall{max-height:640px;overflow:auto;scrollbar-width:thin}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.shot figcaption{font-size:15px;color:var(--muted);line-height:1.4}
+
+/* rows */
+.rows{border-top:1px solid var(--rule)}
+.rows > div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rows h3{font-size:17px;letter-spacing:-.01em}
+.rows p{font-size:16.5px;color:#4A4842}
+.rows .from{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}
+@media (max-width:560px){.rows > div{grid-template-columns:1fr;gap:4px}}
+
+/* shipped / cut */
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.ledger > div{padding:20px 20px 8px 0}
+.ledger > div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.ledger ul{margin:12px 0 0;padding:0;list-style:none;font-family:var(--display);font-size:15.5px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.ledger li{display:flex;gap:8px}
+.ledger li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:7px;background:var(--blue)}
+.ledger .c2 li::before{background:var(--purple)}
+.ledger .c3 li::before{background:transparent;border:1px solid var(--muted)}
+.ledger .c2 .mono{color:var(--purple)}.ledger .c1 .mono{color:var(--blue)}.ledger .c3 .mono{color:var(--muted)}
+@media (max-width:760px){.ledger{grid-template-columns:1fr}.ledger>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* outcomes */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.nums > div{padding:28px 20px 28px 0;display:flex;flex-direction:column;gap:8px}
+.nums > div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.nums .big{white-space:nowrap;font-family:var(--display);font-size:clamp(34px,3.6vw,48px);letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.nums > div:nth-child(2) .big{color:var(--purple)}
+.nums p{font-size:16.5px;color:var(--body-ink);line-height:1.5}
+.nums .how{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em}
+@media (max-width:760px){.nums{grid-template-columns:1fr}.nums>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+
+/* band */
+.band{padding-block:120px}
+.band .mono{color:var(--on-dark-soft)}
+.band h2{font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.04em;max-width:14ch;margin-top:18px}
+.band-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 48px;margin-top:88px}
+.lesson{display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(255,255,255,.5);padding-top:28px}
+.lesson .ln{font-family:var(--mono);font-size:11px;color:var(--on-dark-soft)}
+.lesson h3{font-size:20px;letter-spacing:-.015em}
+.lesson p{font-family:var(--display);font-size:16px;line-height:1.55;color:#EAF3FB}
+@media (max-width:1080px){.band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.band{padding-block:72px}.band-grid{grid-template-columns:1fr;margin-top:48px}}
+
+/* closing */
+.closing{padding-block:136px 160px}
+.big-line{font-family:var(--display);font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.03em;max-width:22ch}
+.big-line em{color:var(--purple)}
+footer{border-top:1px solid var(--rule);padding-block:28px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* night clock: runs 10 PM to 7 AM as you read */
+.clock{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;width:132px;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--rule);padding:12px}
+.ck-display{background:var(--ink);color:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:2px;transition:background .6s}
+.ck-time{font-family:var(--mono);font-size:19px;letter-spacing:.04em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.ck-glyph{width:12px;height:12px;border-radius:50%;flex:none;background:#fff;box-shadow:inset -4px -1px 0 0 var(--ink);transition:box-shadow .6s,background .6s}
+.ck-phase{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-soft)}
+.ck-hyp{width:100%;height:auto;display:block}
+.ck-hyp .base{fill:none;stroke:var(--rule);stroke-width:1.6}
+.ck-hyp .done{fill:none;stroke:var(--blue);stroke-width:1.8}
+.ck-hyp text{font-family:var(--mono);font-size:6.5px;fill:var(--muted)}
+.ck-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ck-stops button{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--rule);background:var(--paper);font-family:var(--mono);font-size:9.5px;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center;transition:background .2s,color .2s}
+.ck-stops button:hover{border-color:var(--ink)}
+.ck-stops button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ck-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.clock.day .ck-display{background:var(--blue)}
+.clock.day .ck-glyph{background:#FFE9A8;box-shadow:0 0 0 3px rgba(255,233,168,.35)}
+@media (max-width:1399px){
+  .clock{top:auto;transform:none;bottom:max(16px,env(safe-area-inset-bottom,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;padding:6px}
+  .ck-hyp,.ck-stops,.ck-label{display:none}
+}
+
+/* clock panel, dark */
+.clock{background:#0E1724;border-color:#0E1724;box-shadow:0 10px 30px -14px rgba(0,0,0,.45)}
+.clock .ck-display{background:#050B14}
+.clock .ck-glyph{box-shadow:inset -4px -1px 0 0 #050B14}
+.ck-hyp .base{stroke:#2A3646}
+.ck-hyp .done{stroke:#4EB6F0}
+.ck-hyp text{fill:#8FA3BA}
+.ck-label{color:#8FA3BA}
+.ck-stops button{background:#16212F;border-color:#2A3646;color:#DCE6F2}
+.ck-stops button:hover{border-color:#DCE6F2}
+.ck-stops button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.clock.day .ck-display{background:var(--blue)}
+
+/* analog face */
+.ck-face{width:100%;height:auto;display:block}
+.ck-face .rim{fill:#050B14;stroke:#2A3646;stroke-width:1.5}
+.ck-face .tk{stroke:#4A5A6E;stroke-width:1.4;stroke-linecap:round}
+.ck-face .tk3{stroke:#DCE6F2;stroke-width:2}
+.ck-face text{font-family:var(--mono);font-size:8px;fill:#8FA3BA}
+.ck-face .arc{fill:none;stroke:var(--purple);stroke-width:3;stroke-linecap:round;opacity:.9}
+.ck-face .hh{stroke:#fff;stroke-width:3.4;stroke-linecap:round}
+.ck-face .mh{stroke:#4EB6F0;stroke-width:2;stroke-linecap:round}
+.ck-face .pin{fill:#4EB6F0}
+.clock.day .ck-face .rim{fill:#0B3E63}
+.clock .ck-display{align-items:center;text-align:center}
+@media (max-width:1399px){
+  .clock{flex-direction:row;align-items:center;gap:8px}
+  .ck-face{width:52px;flex:none}
+  .clock .ck-display{align-items:flex-start;text-align:left}
+}
+
+/* clock: face only */
+.clock{width:120px;padding:10px;border-radius:50%;aspect-ratio:1;justify-content:center}
+@media (max-width:1399px){.clock{width:64px;padding:5px}.ck-face{width:100%}}
+
+/* brown noise toggle */
+.top-actions{display:flex;gap:8px;align-items:center}
+.toggle.noise{display:inline-flex;align-items:center;gap:8px}
+.toggle.noise[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.eq i{width:2px;height:4px;background:currentColor;border-radius:1px}
+.noise[aria-pressed="true"] .eq i{animation:eq 1.4s ease-in-out infinite}
+.noise[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.25s}
+.noise[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{50%{height:10px}}
+@media (max-width:640px){.toggle.noise .nb{display:none}.toggle.noise{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none!important}}
+/* type: display serif (IvyPresto stand-in: Newsreader display, light) with italic accents + Roboto body and spaced-caps labels */
+:root{--display:"Newsreader",Georgia,"Times New Roman",serif;--serif:"Roboto","Helvetica Neue",Arial,sans-serif;--label:"Roboto","Helvetica Neue",Arial,sans-serif;--sub:#6F737A}
+body{font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.7;letter-spacing:.003em;color:#2A2926}
+strong,b{font-weight:500}
+h1,h2{font-family:var(--display);font-weight:300;font-variation-settings:"opsz" 72;letter-spacing:-.025em}
+.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.98;letter-spacing:-.035em}
+.stop h2{font-size:clamp(34px,4vw,54px);line-height:1.02}
+.band h2{font-size:clamp(42px,5.6vw,80px);line-height:.98}
+h1 em,h2 em,.big-line em,.hero h1 em,.band h2 em,.closing .big-line em{font-family:var(--display);font-style:italic;font-weight:300;letter-spacing:-.02em}
+h3{font-family:var(--label);font-weight:500;letter-spacing:-.005em}
+.decision h3,.insight h3,.person h3{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 48;letter-spacing:-.015em}
+.decision h3{font-size:clamp(26px,2.8vw,34px)}
+.insight h3,.person h3{font-size:22px}
+.hero .lede,.lede{font-family:var(--label);font-weight:300;font-size:clamp(19px,1.7vw,22px);line-height:1.55;color:var(--sub);max-width:46ch}
+.big-line{font-family:var(--display);font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.025em}
+.prose{color:#2A2926}
+.hl{font-weight:500}
+.mono{font-family:var(--label);font-weight:400;letter-spacing:.16em;font-size:11px}
+.stop-head > .mono,.kicker{align-self:flex-start;padding-bottom:6px;border-bottom:1px solid currentColor}
+.stop-head > .mono .dot,.kicker .dot{display:none}
+.hint{font-family:var(--label);letter-spacing:.12em}
+.stat-num,.nums .big,.insight .num,.wins .w-big{font-family:var(--display);font-weight:300;letter-spacing:-.03em}
+.quote{font-family:var(--display);font-weight:300;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em}
+.person .say{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.35}
+.split .word{font-family:var(--display);font-weight:300}
+.split .q4 .word{font-style:italic}
+.split p{font-family:var(--label);font-weight:300}
+.lesson h3{font-family:var(--display);font-weight:400;font-size:24px}
+.lesson p,.quad p,.rows p,.nums p,.tbl table,.bp,.ledger ul,.people p{font-family:var(--label);font-weight:300}
+.toggle{white-space:nowrap;font-family:var(--label);letter-spacing:.14em}
+.brand b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:-.01em}
+@media (max-width:480px){.toggle{font-size:10px;padding:6px 8px;letter-spacing:.06em}.brand b{font-size:13px}}
+.split .q4 .word{font-family:var(--display);font-style:normal;letter-spacing:-.045em}
+
+/* one soft gradient wash for the whole page, no section cut-offs */
+body{background:var(--paper)}
+body::before{content:"";position:fixed;inset:-15%;z-index:-2;pointer-events:none;background:
+  radial-gradient(38% 40% at 6% 10%,rgba(0,119,193,.24),transparent 70%),
+  radial-gradient(36% 40% at 96% 88%,rgba(138,77,158,.22),transparent 70%),
+  radial-gradient(28% 32% at 88% 14%,rgba(78,182,240,.16),transparent 70%),
+  radial-gradient(30% 34% at 18% 92%,rgba(138,77,158,.12),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.14;mix-blend-mode:multiply}
+@media (prefers-reduced-motion:no-preference){body::before{animation:wash 36s ease-in-out infinite alternate}}
+@keyframes wash{50%{transform:translate(4%,-3%) scale(1.06)}100%{transform:translate(-3%,3%) scale(1.02)}}
+.mist{background:transparent}.mist::after{display:none}
+.top{background:rgba(246,244,239,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* readability + accessibility pass: semibold headings, regular-weight body, AA contrast */
+:root{--blue-ink:#006AAD;--sub:#5F636A}
+h1,h2,.big-line{font-weight:500;letter-spacing:-.03em}
+.hero h1{font-weight:400}
+h1 em,h2 em,.big-line em,.hero h1 em,.band h2 em,.closing .big-line em{font-weight:inherit}
+.decision h3,.insight h3,.person h3,.lesson h3{font-weight:500}
+.stat-num,.nums .big,.insight .num,.wins .w-big,.quote{font-weight:500}
+body,.hero .lede,.lede,.lesson p,.quad p,.rows p,.nums p,.tbl table,.bp,.ledger ul,.people p,.split p,.prose,.shot figcaption,.hero-meta dd,.index a{font-weight:400}
+.hero-meta dd,.index a{font-family:var(--label)}
+.hl,.stop-head > .mono .t,.tbl td:last-child,.insight .so,.ledger .c1 .mono,.decision .copy p.impact b,.bp .lane-on,.bp .lane-fix,.points .pn,.explore figcaption b{color:var(--blue-ink)}
+.hl{background:linear-gradient(transparent 55%,rgba(0,106,173,.14) 55%)}
+.points .pn{border-color:var(--blue-ink)}
+.split .mono,.split p,.band .mono,.lesson .ln{color:#fff}
+.mono{font-size:12px}
+.bp .lane small,.person .src,.node,.ck-label{font-size:11.5px}
+.split p{font-weight:500;font-size:17px;line-height:1.4;text-shadow:0 1px 12px rgba(0,40,80,.35)}
+/* discovery questions */
+.qs{border:1px solid var(--ink);background:#fff;margin:4px 0 8px}
+.qs-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--ink);color:var(--paper)}
+.qs-head .mono{color:var(--paper)}
+.qs-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:18px 16px;border-top:1px solid var(--rule)}
+.qs-row:first-of-type{border-top:0}
+.qs-theme{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:5px;line-height:1.5}
+.qs-theme b{display:block;color:var(--ink);font-weight:500}
+.qs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qs li{font-family:var(--display);font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--ink);font-weight:400;position:relative;padding-left:22px}
+.qs li::before{content:"?";position:absolute;left:0;top:0;font-style:italic;color:var(--blue-ink)}
+.qs li.key{color:var(--purple)}
+.qs li.key::before{color:var(--purple)}
+.qs li.key .tag{display:inline-block;margin-left:8px;vertical-align:3px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-style:normal;padding:2px 7px;border-radius:99px;background:var(--purple-soft);color:#5E2F70;white-space:nowrap}
+.qs-foot{padding:12px 16px;border-top:1px solid var(--ink);font-size:15px;color:#4A4842;line-height:1.5}
+.qs-foot .dot-k{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--purple);margin-right:6px;vertical-align:1px}
+@media (max-width:640px){.qs-row{grid-template-columns:1fr;gap:8px}.qs li{font-size:18px}.qs-theme b{display:inline;margin-right:6px}}
+/* data block */
+.dv{border:1px solid var(--ink);background:#fff}
+.dv-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--ink)}
+.dv-head .mono{color:var(--paper)}
+.dv-sec{padding:20px 16px 22px;border-top:1px solid var(--rule)}
+.dv-head + .dv-sec{border-top:0}
+.dv-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.dv-note{margin:14px 0 0;font-size:15.5px;line-height:1.5;color:#4A4842}
+.dv-funnel{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.dv-funnel li{font-size:14px;padding:7px 11px;border:1px solid var(--rule);border-radius:99px;color:var(--ink);white-space:nowrap}
+.dv-funnel li.hot{border-color:var(--purple);color:#5E2F70;background:var(--purple-soft)}
+.dv-funnel li.gap{border:0;padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.dv-funnel li.gap::before{content:"";display:block;width:100%;height:0;border-top:2px dashed var(--purple)}
+.dv-funnel li.gap span{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#5E2F70}
+.dv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule)}
+.dv-tile{padding:16px 14px;border-left:1px solid var(--rule)}
+.dv-tile:first-child{border-left:0}
+.dv-num{display:block;font-family:var(--display);font-size:clamp(40px,4.4vw,56px);line-height:1;letter-spacing:-.03em;color:var(--blue-ink);font-weight:400}
+.dv-tile p{margin:10px 0 0;font-size:15px;line-height:1.45;color:#4A4842}
+.dv-bars{display:flex;flex-direction:column;gap:12px}
+.dv-bar{display:grid;grid-template-columns:82px minmax(0,1fr) 58px;align-items:center;gap:12px}
+.dv-bar .lbl{font-size:15px;color:var(--ink)}
+.dv-bar .val{font-family:var(--display);font-size:20px;color:var(--ink);text-align:right;white-space:nowrap}
+.dv-bar .track{height:12px;border-radius:99px;background:#EFECE6;overflow:hidden}
+.dv-bar .track i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.dv-bar.p .track i{background:var(--purple)}
+.dv-bar:hover .track{outline:2px solid var(--rule);outline-offset:2px}
+@media (max-width:640px){.dv-tiles{grid-template-columns:1fr}.dv-tile{border-left:0;border-top:1px solid var(--rule)}.dv-tile:first-child{border-top:0}.dv-funnel li.gap{min-width:60px}}
+/* isometric journey map, in the page's panel style */
+.jm-wrap{margin-top:72px}
+.jm{border:1px solid var(--ink);background:#fff}
+.jm-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--ink)}
+.jm-head .mono{color:var(--paper)}
+.jm-legend{display:flex;gap:14px}
+.jm-legend .lg{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:0}
+.jm-legend .lg-on{background:var(--blue)}
+.jm-legend .lg-st{background:var(--purple)}
+.jm-map{margin:0;padding:28px 24px 24px;border-bottom:1px solid var(--rule);background:#fff;display:flex;flex-direction:column;gap:20px}
+.bpf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bpflow{display:block;width:100%;min-width:760px;height:auto}
+.jm-key{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px 28px;align-items:start;border-top:1px solid var(--rule);padding-top:16px}
+.jm-key .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jm-key p{margin:0;font-size:16px;line-height:1.5;color:var(--body-ink)}
+.jm-key b{font-family:var(--mono);font-size:12px;font-weight:500;padding:1px 6px;border-radius:99px;border:1.5px solid currentColor}
+.jm-key b.b{color:var(--blue-ink)}
+.jm-key b.p{color:var(--purple)}
+.jm-key .door{display:inline-block;width:10px;height:13px;border-radius:2px;background:var(--purple);margin-right:8px;vertical-align:-1px;box-shadow:inset 0 5px 0 -1px var(--purple),inset 0 0 0 0 transparent;background-image:linear-gradient(var(--purple-soft),var(--purple-soft));background-size:4px 7px;background-position:center bottom;background-repeat:no-repeat}
+@media (max-width:820px){.jm-key{grid-template-columns:1fr}}
+.jm-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.jc{padding:18px 16px 16px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.jc:first-child{border-left:0}
+.jc header{display:flex;align-items:center;gap:10px}
+.jc .jn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue-ink);display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;flex:none}
+.jc.jc-st .jn{border-color:var(--purple);color:var(--purple)}
+.jc header .mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jc h3{font-size:20px;line-height:1.22;letter-spacing:-.015em;font-weight:500;margin:0}
+.jc dl{margin:0;display:flex;flex-direction:column;gap:8px}
+.jc .r{display:flex;flex-direction:column;gap:2px}
+.jc dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.jc dd{margin:0;font-size:15px;line-height:1.45;color:var(--body-ink)}
+.jc .r.on dt{color:var(--blue-ink)}
+.jc .r.st dt{color:var(--purple)}
+.jc .r.was{padding-top:8px;border-top:1px dashed var(--rule)}
+.jc .r.was dd{color:#625F58}
+.jc .r.now dd{color:var(--ink);font-weight:500}
+.jc footer{margin-top:auto;display:flex;align-items:flex-start;gap:8px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;color:#4A4842;line-height:1.4}
+.jc footer b{font-weight:500;color:var(--ink)}
+.jc .who{width:24px;height:24px;border-radius:50%;background:var(--sky);color:var(--blue-deep);font-family:var(--mono);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.jc.jc-st .who{background:var(--purple-soft);color:#5E2F70}
+@media (max-width:1000px){.jm-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.jc:nth-child(3){border-left:0}.jc:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:640px){.jm-cols{grid-template-columns:1fr}.jc{border-left:0}.jc+.jc{border-top:1px solid var(--rule)}}
+.ai-line{margin-top:20px;font-size:16px;max-width:62ch}
+/* before screens */
+.shot.bf .label{color:#8A5A1F}
+.screen.before{background:#ECE9E3}
+.screen.before img{filter:saturate(.9)}
+.film{display:flex;gap:12px;overflow-x:auto;padding:14px;background:#ECE9E3;scrollbar-width:thin;scroll-snap-type:x proximity}
+.film .fr{flex:0 0 172px;margin:0;display:flex;flex-direction:column;gap:6px;position:relative;scroll-snap-align:start}
+.film .fr img{width:100%;height:104px;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
+.film .fn{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center}
+.film figcaption{font-size:13px;line-height:1.3;color:#4A4842}
+.film .fr.hit img{outline:2px solid var(--purple);outline-offset:2px}
+.film .fr.hit .fn{background:var(--purple)}
+.film .fr.hit figcaption{color:var(--ink);font-weight:500}
+@media (prefers-reduced-motion:reduce){.node::before{animation:none}}
+
+/* ===== Skim layer (Dec 7): soft ice tints from the moodboard, next to Sleepwell blue and purple ===== */
+:root{--ice-0:#F5F6FE;--ice-1:#E4E6FB;--ice-2:#C8CCF6;--peri:#9CA1F3;--navy:#1B1F63;--sky-1:#D2E5F8;--sky-2:#A8CBF2;--sky-3:#75A8EE}
+
+/* tabs */
+.tabs{display:flex;flex-direction:column;gap:28px}
+.tablist{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.tablist [role=tab]{font-family:var(--label);font-size:15px;font-weight:500;letter-spacing:-.005em;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:99px;padding:8px 14px 8px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background .2s,color .2s,border-color .2s}
+.tablist [role=tab] .tn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;opacity:.75}
+.tablist [role=tab]:hover{color:var(--ink);background:var(--ice-0)}
+.tablist [role=tab][aria-selected=true]{color:var(--navy);background:var(--ice-1);border-color:var(--ice-2)}
+.tabpanel{display:flex;flex-direction:column;gap:28px}
+.tabpanel[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.tabpanel:not([hidden]){animation:tabin .35s ease}@keyframes tabin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* workflow 1: problems on an arc, fix in the orb */
+.pso{position:relative;margin:24px 0 0;aspect-ratio:1100/1050}
+.pso-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pso-svg .pl{stroke:var(--sky-2);stroke-width:1.5;transition:stroke .25s}
+.pso-svg .pd{fill:var(--paper);stroke:var(--blue);stroke-width:2;transition:fill .25s}
+.pso-svg .pl.on{stroke:var(--blue)}.pso-svg .pd.on{fill:var(--blue)}
+.pso-p{position:absolute;left:var(--l);top:var(--t);width:var(--w,26%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px;transition:opacity .25s}
+.pso-p h3{position:absolute;left:0;right:0;bottom:100%;padding-bottom:12px;font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 48;font-size:clamp(19px,1.9vw,23px);line-height:1.15;letter-spacing:-.015em}
+.pso-p p{display:none}
+.pso-fix{display:none}
+.pill{font-family:var(--label);font-size:13px;font-weight:500;color:var(--navy);background:var(--ice-1);border:1px solid var(--ice-2);border-radius:8px;padding:7px 12px;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{background:var(--ice-2)}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pso.sel .pso-p:not(.on){opacity:.42}
+.pso-orb{position:absolute;left:38.18%;top:17.62%;width:61.82%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 46% 48%,var(--sky-3) 0%,var(--sky-2) 30%,var(--ice-1) 56%,rgba(228,230,251,.6) 64%,rgba(245,246,254,0) 71%);
+  display:flex;flex-direction:column;justify-content:center;gap:12px;color:var(--navy)}
+.pso-orb > *{margin-left:30%;margin-right:14%}
+.pso-orb .pso-k{font-size:10.5px;color:var(--navy);opacity:.8}
+.pso-orb h3{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 48;font-size:clamp(22px,2.3vw,30px);line-height:1.12;letter-spacing:-.02em}
+.pso-orb p{font-size:15px;line-height:1.45;color:#2F3470}
+@media (prefers-reduced-motion:no-preference){.pso-orb.flip h3,.pso-orb.flip p{animation:tabin .35s ease}}
+@media (max-width:900px){
+  .pso{aspect-ratio:auto;display:flex;flex-direction:column;gap:0;margin-top:32px}
+  .pso-svg,.pso-orb .pso-t{display:none}
+  .pso-orb{position:relative;left:auto;top:auto;width:auto;aspect-ratio:auto;border-radius:20px;padding:26px 24px;margin-bottom:12px;
+    background:radial-gradient(120% 140% at 85% 20%,var(--sky-2),var(--ice-1) 55%,var(--ice-0))}
+  .pso-list{display:flex;flex-direction:column}
+  .pso-p{position:static;width:auto;margin:0;padding:20px 0 20px 18px;border-left:2px solid var(--sky-2);opacity:1!important}
+  .pso-p h3{position:static;padding-bottom:0}
+  .pso-p p{display:block}
+  .pso-orb > *{margin:0}
+  .pso-p .pill{display:none}
+  .pso-fix{display:block;color:var(--blue-ink)!important;font-size:15.5px}
+  .pso-fix::before{content:"→ ";font-family:var(--mono)}
+}
+
+/* before / after switch and question nav */
+.dec-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.dec-top h3{flex:1 1 280px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:99px;padding:3px;background:#fff;flex:none}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:0;background:none;padding:7px 14px;border-radius:99px;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ice-1);color:var(--navy)}
+.seg button[data-side=before][aria-pressed=true]{background:var(--paper-2);color:var(--ink)}
+.decision [hidden]{display:none!important}
+.qnav{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule)}
+.qnav .mono{color:var(--muted);font-size:10.5px}
+.qnav ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
+.qnav a{display:block;padding:8px 0 8px 14px;border-left:2px solid var(--rule);font-family:var(--label);font-size:15px;line-height:1.3;text-decoration:none;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.qnav a:hover{color:var(--ink)}
+.qnav a[aria-current=true]{border-left-color:var(--blue);color:var(--ink);background:linear-gradient(90deg,var(--ice-0),rgba(245,246,254,0))}
+@media (max-width:860px){.qnav ol{flex-direction:row;flex-wrap:wrap;gap:6px}.qnav a{border:1px solid var(--rule);border-radius:99px;padding:6px 12px;font-size:14px}}
+
+/* accordions */
+.accs{border-top:1px solid var(--rule)}
+.acc{border-bottom:1px solid var(--rule)}
+.acc.solo{border-top:1px solid var(--rule);margin-top:8px}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:18px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc-k{grid-column:1/-1;color:var(--purple);font-size:10.5px}
+.acc-h{font-family:var(--display);font-size:22px;font-weight:400;font-variation-settings:"opsz" 48;letter-spacing:-.015em;line-height:1.25}
+.acc-h em{font-style:italic;color:var(--purple)}
+.acc-o{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;transition:background .2s,border-color .2s,transform .25s}
+.acc-o::before{content:"+";font-size:16px;line-height:1}
+.acc[open] .acc-o{transform:rotate(45deg)}
+.acc summary:hover .acc-o{background:var(--ice-1);border-color:var(--ice-2)}
+.acc-b{padding:0 0 24px;color:var(--body-ink);font-size:17px;display:flex;flex-direction:column;gap:20px}
+.acc-b > p{max-width:62ch}
+.il{width:100%;height:auto;display:block;overflow:visible}
+.il .k{stroke:#141413;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.il .w{fill:#fff}.il .p{fill:#EFECE5}.il .p2{fill:#E5E1D8}.il .t{fill:#DCEBF7}.il .b{fill:#0077C1}.il .bd{fill:#003E6B}.il .pu{fill:#8A4D9E}.il .ps{fill:#F3EAF7}.il .ps2{fill:#E4D2EC}.il .ice{fill:#E4E6FB}.il .ink{fill:#141413}
+.il .floor{fill:#EFECE5;stroke:#DFDBD2;stroke-width:1}.il .wall{fill:#F3F1EC;stroke:#DFDBD2;stroke-width:1}.il .sky{fill:#E4E6FB}.il .sun{fill:#F2B84B}
+.il .lead{stroke:#141413;stroke-width:.8}.il .lb{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.06em;fill:#141413}.il .lb.sm{font-size:7.5px}
+.il .dash{stroke:#8A4D9E;stroke-width:1;stroke-dasharray:3 4}
+.il .route{fill:none;stroke:#0077C1;stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;animation:il-dash 1.6s linear infinite}.il .route.pr{stroke:#8A4D9E}
+.il .beam{stroke:#141413;stroke-width:3;stroke-linecap:round}.il .tk{fill:none;stroke:#0077C1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.il .wline{stroke:rgba(255,255,255,.55);stroke-width:1}.il .zz{font-family:"Newsreader",Georgia,serif;font-style:italic;fill:#8A4D9E}.il .clk{font-family:"JetBrains Mono",monospace;font-size:7px;fill:#fff}
+@keyframes il-dash{to{stroke-dashoffset:-32}}
+.illo{margin:8px 0 0;max-width:420px}
+.illo-stage{position:relative;background:var(--paper);border:1px solid var(--rule)}
+.illo-cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.il *{animation:none!important}}
+
+/* hypnogram: the reading progress drawn as a night's sleep */
+.hyp{position:absolute;left:0;right:0;bottom:1px;height:10px;pointer-events:none}
+.hyp svg{position:absolute;left:0;top:0;width:100vw;height:10px;overflow:visible}
+.hyp path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.hyp-base path{stroke:#D3D0C7}
+.hyp-on path{stroke:url(#hypg)}
+.hyp .progress{position:absolute;left:0;top:0;bottom:auto;height:10px;width:0;background:none;overflow:hidden}
+
+/* service blueprint: paths keep moving, like the routes in Otis */
+.bpflow line[stroke-dasharray]{animation:bpdash 1.4s linear infinite}
+@keyframes bpdash{to{stroke-dashoffset:-26}}
+@media (prefers-reduced-motion:reduce){.bpflow line{animation:none!important}}
+
+/* Dec 7: eyebrows in Roboto (no monospace), everything visible, brand review figures */
+:root{--mono:"Roboto","Helvetica Neue",Arial,sans-serif}
+.mono{font-weight:500;letter-spacing:.1em;font-size:12px;font-variant-numeric:tabular-nums}
+.il .lb{font-family:"Roboto",Arial,sans-serif;font-weight:500}
+.rpanel{display:flex;flex-direction:column;gap:28px}
+.tabs{gap:56px}
+.heat-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.heat .screen.phone{background:var(--paper-2);padding:14px;border-radius:4px}
+.heat .screen.phone img{border-radius:10px;width:100%;height:auto}
+.heat-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:17px;color:var(--body-ink)}
+.heat-notes li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;line-height:1.45}.heat-notes li strong{font-weight:600;color:var(--ink)}
+.heat-notes b{font-family:var(--label);font-size:12px;width:22px;height:22px;border-radius:50%;background:var(--ice-1);color:var(--navy);display:grid;place-items:center}
+@media (max-width:560px){.heat-row{grid-template-columns:1fr}.heat .screen.phone{max-width:240px}}
+.pso-p p:not(.pso-fix){display:block;font-size:15.5px;line-height:1.45;color:#4A4842;margin:0}
+.pso-fix{display:none}
+.pso-fix::before{content:"→ ";font-family:var(--label)}
+.pso-fixes{list-style:none;margin:6px 16% 0 30%;padding:0;display:flex;flex-direction:column;gap:9px}
+.pso-fixes li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;line-height:1.35;color:#2F3470}
+.pso-fixes b{font-family:var(--label);font-size:11px;font-weight:500;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;margin-top:1px}
+.pso-orb h3 em{font-style:italic;color:var(--blue)}
+@media (max-width:900px){.pso-fix{display:block;font-size:15.5px;color:var(--blue-ink)}.pso-orb .pso-fixes{display:none}}
+.points strong{display:block;font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 48;font-size:23px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin-bottom:6px;
+  background:linear-gradient(transparent 62%,var(--ice-1) 62%);display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.points strong::after{content:"\A";white-space:pre}
+.brandrev{display:flex;flex-direction:column;gap:28px;border-top:1px solid var(--rule);padding-top:36px;margin-top:8px}
+.eyebrow-p{color:var(--purple)}
+.br-h{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 48;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.015em}
+.br-h em{font-style:italic;color:var(--purple)}
+.br-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.venn{margin:0;display:flex;flex-direction:column;gap:10px}
+.venn svg{width:100%;height:auto;display:block}
+.venn .vk{font-family:Roboto,Arial,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.1em}
+.venn .vn{font-family:Roboto,Arial,sans-serif;font-size:15.5px;fill:#141413}
+.venn .vb{font-family:"Newsreader",Georgia,serif;font-size:24px;font-style:italic;fill:#8A4D9E}
+.venn .vs{font-family:Roboto,Arial,sans-serif;font-size:13px;fill:#625F58}
+.venn figcaption{font-size:15.5px;color:var(--muted)}
+@media (max-width:700px){.br-split{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+
+<aside class="clock" id="clock" aria-label="Sections, as a night's sleep">
+  <svg class="ck-face" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="rim" cx="50" cy="50" r="46"/>
+    <path class="arc" id="ckArc" d=""/>
+    <line x1="50" y1="7" x2="50" y2="15" transform="rotate(0 50 50)" class="tk tk3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(30 50 50)" class="tk"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(60 50 50)" class="tk"/><line x1="50" y1="7" x2="50" y2="15" transform="rotate(90 50 50)" class="tk tk3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(120 50 50)" class="tk"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(150 50 50)" class="tk"/><line x1="50" y1="7" x2="50" y2="15" transform="rotate(180 50 50)" class="tk tk3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(210 50 50)" class="tk"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(240 50 50)" class="tk"/><line x1="50" y1="7" x2="50" y2="15" transform="rotate(270 50 50)" class="tk tk3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(300 50 50)" class="tk"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(330 50 50)" class="tk"/>
+    <text x="50" y="27" text-anchor="middle">12</text><text x="50" y="81" text-anchor="middle">6</text>
+    <line class="hh" id="ckH" x1="50" y1="50" x2="50" y2="30"/>
+    <line class="mh" id="ckM" x1="50" y1="54" x2="50" y2="17"/>
+    <circle class="pin" cx="50" cy="50" r="3"/>
+  </svg>
+  
+  
+  
+</aside>
+
+<header class="top">
+  <div class="wrap">
+    <a class="sg-home" href="../index.html"><b>Shagun Gupta</b><span class="sg-crumb">/ Sleepwell</span></a>
+    <div class="sg-right"><div class="top-actions"><button class="toggle noise" id="noiseToggle" type="button" aria-pressed="false" title="Soft brown noise while you read"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="nl"><span class="nb">Brown </span>noise: <span class="ns">off</span></span></button><button class="toggle" id="flagToggle" type="button" aria-pressed="false">Hide draft notes</button></div><nav class="sg-nav" aria-label="Main"><a href="../index.html#work" class="sg-hide-s">All work</a><a href="../resume.pdf" target="_blank" rel="noopener" class="sg-hide-s">Resume ↗</a><a href="../index.html#contact" class="sg-pill">Say hello</a></nav></div>
+  </div>
+  <div class="hyp" aria-hidden="true"><svg class="hyp-base" viewBox="0 0 540 10" preserveAspectRatio="none"><path d="M0,1.5 H20 V3.7 H60 V8.100000000000001 H110 V3.7 H140 V5.9 H160 V3.7 H200 V8.100000000000001 H250 V3.7 H290 V5.9 H320 V3.7 H370 V8.100000000000001 H390 V3.7 H410 V5.9 H450 V3.7 H480 V5.9 H510 V1.5 H540 V1.5"/></svg><div class="progress" id="progress"><svg class="hyp-on" viewBox="0 0 540 10" preserveAspectRatio="none"><defs><linearGradient id="hypg" x1="0" x2="1"><stop offset="0" stop-color="#0077C1"/><stop offset="1" stop-color="#8A4D9E"/></linearGradient></defs><path d="M0,1.5 H20 V3.7 H60 V8.100000000000001 H110 V3.7 H140 V5.9 H160 V3.7 H200 V8.100000000000001 H250 V3.7 H290 V5.9 H320 V3.7 H370 V8.100000000000001 H390 V3.7 H410 V5.9 H450 V3.7 H480 V5.9 H510 V1.5 H540 V1.5"/></svg></div></div>
+</header>
+
+<main>
+<section class="hero" data-stop="☾" data-t="0" data-name="Lights out">
+  <div class="wrap">
+    <div class="hero-main">
+      <span class="mono kicker"><span class="dot"></span>Sleepwell · Bridging online and offline</span>
+      <h1>Helping people find their <em>way</em> to <em class="p">better sleep</em></h1>
+      <p class="lede">Sleepwell wanted more people in its stores. We designed a site that sells on its own, and points people to a store when they'd rather try first.</p>
+      <p class="mono hint"><span class="dot"></span>Read it like a night's sleep, 10 PM to 7 AM. Brown noise is optional, top right.</p>
+    </div>
+    <aside class="hero-meta">
+      <dl>
+        <div><dt class="mono">Role</dt><dd>Lead designer: research, strategy, IA, design system, UI, art direction</dd></div>
+        <div><dt class="mono">Through</dt><dd>Think Design Collaborative, for Sleepwell</dd></div>
+        <div><dt class="mono">Timeline</dt><dd>March to August 2026, live in August</dd></div>
+        <div><dt class="mono">Worked with</dt><dd>CMO, VP Marketing, brand manager and dev team</dd></div>
+        <div><dt class="mono">Domain</dt><dd>D2C retail, e-commerce, omnichannel</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<div class="field split" role="img" aria-label="Two channels, one shopper: the website on one side, the store on the other">
+  <div class="q1"><span class="mono">The website</span><p>Most shoppers arrive on their phones, ready to research or buy.</p></div>
+  <div class="q2"><span class="mono">The store</span><p>Some want to see and feel a mattress before they spend on it.</p></div>
+  <div class="q3"><span class="word">Online</span></div>
+  <div class="q4"><span class="word">Offline</span></div>
+  <span class="node">One<br>shopper</span>
+</div>
+
+<nav class="index" aria-label="Contents">
+  <div class="wrap">
+    <ol>
+      <li><a href="#brief"><span class="mono">01</span>The ask</a></li>
+      <li><a href="#research"><span class="mono">02</span>Who's shopping</a></li>
+      <li><a href="#insights"><span class="mono">03</span>Why they weren't buying</a></li>
+      <li><a href="#process"><span class="mono">04</span>How the work moved</a></li>
+      <li><a href="#strategy"><span class="mono">05</span>The strategy</a></li>
+      <li><a href="#journey"><span class="mono">06</span>The journey</a></li>
+      <li><a href="#touchpoints"><span class="mono">07</span>What changed</a></li>
+      <li><a href="#tradeoffs"><span class="mono">08</span>Trade-offs</a></li>
+      <li><a href="#outcomes"><span class="mono">09</span>Did it work?</a></li>
+      <li><a href="#learned"><span class="mono">10</span>What it taught me</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- 01 -->
+<section class="stop" id="brief" data-stop="01" data-t="30" data-name="The ask">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span><span class="t">22:30</span> · 01 · The ask</span>
+      <h2>How can we drive online <em>and</em> offline sales by rethinking the shopper’s buying journey?</h2>
+      <figure class="illo" aria-label="One shopper, two ways to buy"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="ilA"><title id="ilA">One shopper with two ways to buy: on the phone, or in a Sleepwell store</title><polygon class="floor" points="40.0,240.0 204.5,145.0 351.8,230.0 187.2,325.0"/><polygon class="w k" points="92.0,230.0 131.8,253.0 131.8,169.0 92.0,146.0"/><polygon class="t k" points="131.8,253.0 137.9,249.5 137.9,165.5 131.8,169.0"/><polygon class="p k" points="92.0,146.0 98.0,142.5 137.9,165.5 131.8,169.0"/><polygon class="w k" points="95.4,226.0 128.3,245.0 128.3,173.0 95.4,154.0"/><polygon class="b k" points="98.0,175.5 125.7,191.5 125.7,176.5 98.0,160.5"/><polygon class="t k" points="98.0,203.5 125.7,219.5 125.7,197.5 98.0,181.5"/><polygon class="w k" points="100.6,201.0 123.1,214.0 123.1,208.0 100.6,195.0"/><polygon class="bd k" points="98.0,221.5 125.7,237.5 125.7,227.5 98.0,211.5"/><polygon class="ps k" points="161.2,190.0 211.5,219.0 211.5,169.0 161.2,140.0"/><polygon class="ps2 k" points="211.5,219.0 265.2,188.0 265.2,138.0 211.5,169.0"/><polygon class="w k" points="161.2,140.0 214.9,109.0 265.2,138.0 211.5,169.0"/><polygon class="w k" points="178.6,200.0 194.1,209.0 194.1,177.0 178.6,168.0"/><polygon class="w k" points="218.4,203.0 258.2,180.0 258.2,158.0 218.4,181.0"/><polygon class="t k" points="223.6,198.0 253.0,181.0 253.0,175.0 223.6,192.0"/><polygon class="pu k" points="211.5,177.0 265.2,146.0 265.2,138.0 211.5,169.0"/><polygon class="w k" points="221.9,163.0 254.8,144.0 254.8,131.0 221.9,150.0"/><text class="lb" font-size="8" transform="matrix(0.866,-0.5,0,1,228.8,155.5)">STORE</text><path class="route" d="M230.5,264.0 C190.5,260.0 121.9,281.5 115.9,247.5"/><path class="route pr" d="M230.5,264.0 C270.5,258.0 180.4,244.5 188.4,210.5"/><circle class="b" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" path="M230.5,264.0 C190.5,260.0 121.9,281.5 115.9,247.5"/></circle><circle class="pu" r="4" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.6s"/><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M230.5,264.0 C270.5,258.0 180.4,244.5 188.4,210.5"/></circle><g><path class="k" fill="none" d="M225.5,270.0 L226.5,255.0 M235.5,270.0 L234.5,255.0"/><path class="w k" d="M222.5,257.0 Q221.5,237.0 230.5,236.0 Q239.5,237.0 238.5,257.0 Z"/><circle class="w k" cx="230.5" cy="229.0" r="6.5"/></g><line class="lead" x1="90.0" y1="170.0" x2="66.0" y2="170.0"/><text class="lb" x="62.0" y="173.0" text-anchor="end">ONLINE</text><line class="lead" x1="216.9" y1="123.0" x2="238.9" y2="123.0"/><text class="lb" x="242.9" y="126.0" text-anchor="start">IN STORE</text><line class="lead" x1="240.5" y1="250.0" x2="270.5" y2="250.0"/><text class="lb" x="274.5" y="253.0" text-anchor="start">ONE SHOPPER</text></svg></div><figcaption class="illo-cap mono"><span>22:30</span><span>Two ways to buy</span></figcaption></figure>
+    </div>
+    <div class="stop-body">
+      <div class="prose">
+        <p>The CMO came to us with two worries. The site looked <strong>dated next to other sleep tech brands</strong>, and the reports showed people dropping off all along the funnel. What they really wanted was for the website to <span class="hl">encourage people to buy in store</span>.</p>
+        <p>But the website is also an online store with its own targets, and most people land on it ready to research or buy. <span class="hl">Pushing everyone offline would have hurt that.</span> After a lot of back and forth with the D2C team, we agreed on a different question:</p>
+      </div>
+      <blockquote class="quote">How might we bring more shoppers to Sleepwell, online <em>and</em> in store?<cite class="mono">The brief we agreed on with the client</cite></blockquote>
+      <div class="prose">
+        <p>Underneath, this was also a shift for Sleepwell: from selling on brand loyalty to <span class="hl p">selling on what shoppers actually need</span>. Even a brand this established can’t lead with loyalty alone. It has to give shoppers what they came for: the right mattress for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="stop" id="research" data-stop="02" data-t="90" data-name="Who's shopping">
+  <div class="wrap stop-grid">
+    <div class="stop-head sticky">
+      <span class="mono"><span class="dot"></span><span class="t">23:30</span> · 02 · Research</span>
+      <h2>Where are we <em>losing</em> customers?</h2>
+      <figure class="illo" aria-label="Where shoppers drop off"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="ilB"><title id="ilB">Shoppers moving from home page to listing to product page, where most drop off before the cart</title><polygon class="w k" points="30.0,300.0 76.8,327.0 76.8,318.0 30.0,291.0"/><polygon class="t k" points="76.8,327.0 123.5,300.0 123.5,291.0 76.8,318.0"/><polygon class="w k" points="30.0,291.0 76.8,264.0 123.5,291.0 76.8,318.0"/><text class="lb sm" text-anchor="middle" transform="matrix(0.866,-0.5,0.866,0.5,76.8,291.0)">HOME</text><polygon class="w k" points="90.6,265.0 137.4,292.0 137.4,283.0 90.6,256.0"/><polygon class="t k" points="137.4,292.0 184.1,265.0 184.1,256.0 137.4,283.0"/><polygon class="w k" points="90.6,256.0 137.4,229.0 184.1,256.0 137.4,283.0"/><text class="lb sm" text-anchor="middle" transform="matrix(0.866,-0.5,0.866,0.5,137.4,256.0)">LISTING</text><polygon class="w k" points="151.2,230.0 198.0,257.0 198.0,248.0 151.2,221.0"/><polygon class="t k" points="198.0,257.0 244.8,230.0 244.8,221.0 198.0,248.0"/><polygon class="ice k" points="151.2,221.0 198.0,194.0 244.8,221.0 198.0,248.0"/><text class="lb sm" text-anchor="middle" transform="matrix(0.866,-0.5,0.866,0.5,198.0,221.0)">PRODUCT</text><polygon class="w k" points="230.9,184.0 277.7,211.0 277.7,202.0 230.9,175.0"/><polygon class="t k" points="277.7,211.0 324.4,184.0 324.4,175.0 277.7,202.0"/><polygon class="ice k" points="230.9,175.0 277.7,148.0 324.4,175.0 277.7,202.0"/><text class="lb sm" text-anchor="middle" transform="matrix(0.866,-0.5,0.866,0.5,277.7,175.0)">CART</text><polygon class="w k" points="291.5,149.0 338.3,176.0 338.3,167.0 291.5,140.0"/><polygon class="t k" points="338.3,176.0 385.1,149.0 385.1,140.0 338.3,167.0"/><polygon class="w k" points="291.5,140.0 338.3,113.0 385.1,140.0 338.3,167.0"/><text class="lb sm" text-anchor="middle" transform="matrix(0.866,-0.5,0.866,0.5,338.3,140.0)">CHECKOUT</text><line class="dash" x1="237.8" y1="206.0" x2="237.8" y2="268.0"/><line class="lead" x1="240.8" y1="250.0" x2="277.8" y2="250.0"/><text class="lb" x="281.8" y="253.0" text-anchor="start">BIGGEST DROP</text><circle class="pu" r="3.6" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.0s"/><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" path="M62.0,294.5 L238.7,192.5 L238.7,262.5" keyPoints="0;.82;1" keyTimes="0;.8;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="4s" begin="0.0s" repeatCount="indefinite"/></circle><circle class="pu" r="3.6" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.0s"/><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" path="M62.0,294.5 L238.7,192.5 L238.7,262.5" keyPoints="0;.82;1" keyTimes="0;.8;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="4s" begin="1.0s" repeatCount="indefinite"/></circle><circle class="pu" r="3.6" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.0s"/><animateMotion dur="4s" begin="2.0s" repeatCount="indefinite" path="M62.0,294.5 L238.7,192.5 L238.7,262.5" keyPoints="0;.82;1" keyTimes="0;.8;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="4s" begin="2.0s" repeatCount="indefinite"/></circle><circle class="pu" r="3.6" visibility="hidden"><set attributeName="visibility" to="visible" begin="3.0s"/><animateMotion dur="4s" begin="3.0s" repeatCount="indefinite" path="M62.0,294.5 L238.7,192.5 L238.7,262.5" keyPoints="0;.82;1" keyTimes="0;.8;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="4s" begin="3.0s" repeatCount="indefinite"/></circle><circle class="b" r="3.6" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.5s"/><animateMotion dur="4s" begin="0.5s" repeatCount="indefinite" path="M62.0,294.5 L352.2,127.0"/></circle><text class="lb" x="322.2" y="101.0" text-anchor="middle">FEW MAKE IT</text></svg></div><figcaption class="illo-cap mono"><span>23:30</span><span>Most leave before the cart</span></figcaption></figure>
+    </div>
+    <div class="stop-body">
+      <div class="tabs">
+        <div class="rpanel" id="rp-ask">
+      <div class="prose">
+        <p><strong>Asking the right questions.</strong> Before any design work, I wrote about 30 questions for the client, so we'd talk about the business, the shoppers and the stores, not just screens. Some of the answers changed where the project went.</p>
+      </div>
+      <div class="qs" aria-label="Discovery questions for the client">
+        <div class="qs-head"><span class="mono">Questions for the client</span></div>
+        <div class="qs-row"><span class="qs-theme"><b>01</b>Business</span><ul>
+          <li>What does success look like: revenue, store visits, or both?</li>
+          <li class="key">What’s the split between online and offline sales? <span class="tag">Shaped the brief</span></li>
+          <li>Where are we losing people: the product page, the cart or checkout?</li>
+        </ul></div>
+        <div class="qs-row"><span class="qs-theme"><b>02</b>Shoppers</span><ul>
+          <li>Who is your most profitable customer?</li>
+          <li class="key">Do people visit the store first or the website first? <span class="tag">Shaped the brief</span></li>
+          <li>Do they research heavily before buying?</li>
+        </ul></div>
+        <div class="qs-row"><span class="qs-theme"><b>03</b>Brand</span><ul>
+          <li>Are we competing on technology, comfort, legacy or price?</li>
+          <li>How should people feel: premium, trusted or good value?</li>
+        </ul></div>
+        <div class="qs-row"><span class="qs-theme"><b>04</b>Stores</span><ul>
+          <li>Should we let people book a store visit?</li>
+          <li class="key">What would actually give someone a reason to come in store? <span class="tag">Shaped the brief</span></li>
+        </ul></div>
+        <div class="qs-row"><span class="qs-theme"><b>05</b>Experience</span><ul>
+          <li>What should the product page lead with: tech, reviews or price?</li>
+          <li>When should personalisation kick in: on the first visit, or as people browse?</li>
+        </ul></div>
+        <div class="qs-foot"><span class="dot-k"></span>The marked questions are the ones that pulled the conversation beyond the website, towards the whole journey between screen and store.</div>
+      </div>
+        </div>
+        <div class="rpanel" id="rp-data">
+      <div class="prose">
+        <p><strong>Seeing what others do.</strong> A close look at Wakefit, The Sleep Company and Duroflex: home page, navigation, store locator, listing, product page, reviews, and how each one talks about its tech.</p>
+        <p><strong>Reading the data.</strong> GA4 and heatmaps from January 2025 to March 2026.</p>
+      </div>
+      <div class="dv" aria-label="What the data said">
+        <div class="dv-head"><span class="mono">What the data said</span></div>
+
+        <div class="dv-sec">
+          <span class="dv-k">Where people dropped off</span>
+          <ol class="dv-funnel" aria-label="Shopping funnel: the biggest drop was between product page and cart">
+            <li>Home</li><li>Listing</li><li class="hot">Product page</li>
+            <li class="gap" aria-hidden="true"><span>Biggest drop</span></li>
+            <li class="hot">Cart</li><li>Checkout</li>
+          </ol>
+          <p class="dv-note">People looked at mattresses, then left before adding one to cart.</p>
+        </div>
+
+        <div class="dv-sec">
+          <span class="dv-k">How they shopped</span>
+          <div class="dv-tiles">
+            <div class="dv-tile"><span class="dv-num">94%</span><p>of sessions came from phones, but desktop converted better.</p></div>
+            <div class="dv-tile"><span class="dv-num">17%</span><p>on the listing page just clicked the first product they saw.</p></div>
+            <div class="dv-tile"><span class="dv-num">12%</span><p>used sort. Hardly anyone used filters; people searched by size.</p></div>
+          </div>
+        </div>
+
+        <div class="dv-sec">
+          <span class="dv-k">Who was shopping</span>
+          <div class="dv-bars">
+            <div class="dv-bar" title="Around 60% of users were under 35"><span class="lbl">Under 35</span><span class="track"><i style="width:60%"></i></span><span class="val">~60%</span></div>
+            <div class="dv-bar p" title="1 in 5 users was over 45"><span class="lbl">Over 45</span><span class="track"><i style="width:20%"></i></span><span class="val">1 in 5</span></div>
+            <div class="dv-bar p" title="1 in 4 users was a woman"><span class="lbl">Women</span><span class="track"><i style="width:25%"></i></span><span class="val">1 in 4</span></div>
+          </div>
+          <p class="dv-note">Most shoppers were young, but designing only for them would have left out a lot of people.</p>
+        </div>
+      </div>
+        
+      <figure class="shot heat"><span class="mono label">Heatmap · old “All mattresses” page on mobile</span><div class="heat-row"><div class="screen phone"><img src="img/heatmap-listing.webp" alt="Heatmap of the old all-mattresses page on mobile: marker 1 on the first product, 2 on the sort button, 3 on the filter bar" loading="lazy"></div><ol class="heat-notes"><li><b>1</b><span><strong>17%</strong> tap the <span class="hl">first product</span>, which is also the best seller.</span></li><li><b>2</b><span><strong>12%</strong> go straight to Sort.</span></li><li><b>3</b><span>Few use the filter bar, and those who do <span class="hl">type a size</span>, like “king mattress”.</span></li></ol></div></figure>
+        </div>
+        <div class="rpanel" id="rp-old">
+      <figure class="shot">
+        <span class="mono label">The old journey, mapped from home page to checkout</span>
+        <div class="screen"><img src="img/journey-map.webp" alt="Journey map of the old site: user actions, friction points and opportunities from home page to checkout" loading="lazy"></div>
+        <figcaption>Sale banners and no guidance on the home page, too many paths in the menu, cards with only an image and a price, and no trust cues in cart or checkout.</figcaption>
+      </figure>
+        </div>
+        <div class="rpanel" id="rp-buy">
+      <div class="prose"><p>I grouped shoppers <span class="hl">by what made them start looking</span>.</p></div>
+      <div class="people" aria-label="Four buyers">
+        <div class="people-head"><span class="mono">Four buyers</span><span class="mono">Grouped by trigger</span></div>
+        <div class="person"><span class="src">Trigger · back pain</span><h3>Pain-driven buyer</h3><p>Wants ortho support and a risk-free trial.</p><p class="say">"Will this actually fix my back pain?"</p></div>
+        <div class="person"><span class="src">Trigger · new chapter</span><h3>Life-stage buyer</h3><p>Wants value, trust and no-cost EMI.</p><p class="say">"Help me pick something good for this new chapter."</p></div>
+        <div class="person"><span class="src">Trigger · sagging mattress</span><h3>Upgrade seeker</h3><p>Wants comfort and better materials. <span class="hl">Most likely to visit a store.</span></p><p class="say">"I've slept on average mattresses long enough."</p></div>
+        <div class="person"><span class="src">Trigger · a sale</span><h3>Price-driven buyer</h3><p>Wants the best final price.</p><p class="say">"Just tell me the final price."</p></div>
+      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="stop mist" id="insights" data-stop="03" data-t="150" data-name="Why they weren't buying">
+  <div class="wrap">
+    <div class="stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span><span class="t">00:30</span> · 03 · Insights</span>
+      <h2>Shoppers came to buy, and the site made them <em>wait</em></h2>
+    </div>
+    <div class="stop-body">
+      <div class="prose"><p>Four problems kept coming up, and <span class="hl">each one led to a change</span>.</p></div>
+    </div>
+    </div>
+    <figure class="pso" aria-label="Four problems and what we changed">
+      <svg class="pso-svg" viewBox="0 0 1100 1050" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CA1F3" stop-opacity=".25"/><stop offset=".5" stop-color="#0077C1"/><stop offset="1" stop-color="#9CA1F3" stop-opacity=".25"/></linearGradient></defs><path d="M553.4,136.5 A440,440 0 0 0 553.4,913.5" fill="none" stroke="url(#arcg)" stroke-width="2"/><line class="pl" data-i="0" x1="385" y1="219.4" x2="443.5" y2="219.4"/><circle class="pd" data-i="0" cx="443.5" cy="219.4" r="6"/><line class="pl" data-i="1" x1="297" y1="426.0" x2="331.3" y2="426.0"/><circle class="pd" data-i="1" cx="331.3" cy="426.0" r="6"/><line class="pl" data-i="2" x1="297" y1="624.0" x2="331.3" y2="624.0"/><circle class="pd" data-i="2" cx="331.3" cy="624.0" r="6"/><line class="pl" data-i="3" x1="385" y1="830.6" x2="443.5" y2="830.6"/><circle class="pd" data-i="3" cx="443.5" cy="830.6" r="6"/></svg>
+      <div class="pso-list"><div class="pso-p" data-i="0" style="--w:25%;--l:10%;--t:20.89%"><h3>People don't know mattress names. They know their back hurts.</h3><p>Names like "Cozy &amp; Snug" meant nothing, and the selector that could help was hidden.</p><p class="pso-fix">We led with needs, and put the selector up front.</p></div><div class="pso-p" data-i="1" style="--w:24%;--l:3%;--t:40.57%"><h3>The store was an afterthought.</h3><p>The locator was hard to find and the store cards gave no reason to go.</p><p class="pso-fix">The store got its own path, and a reason to visit.</p></div><div class="pso-p" data-i="2" style="--w:24%;--l:3%;--t:59.43%"><h3>Trust was missing at the moment of choosing.</h3><p>No ratings, no visible trial or warranty, and product pages full of jargon.</p><p class="pso-fix">Proof and offers now sit next to the price.</p></div><div class="pso-p" data-i="3" style="--w:25%;--l:10%;--t:79.11%"><h3>It wasn't only a design problem.</h3><p>The brand was moving towards sleep tech while juggling three brand guidelines that didn't agree.</p><p class="pso-fix">We had to sort out the brand behind the screens too.</p></div></div>
+      <div class="pso-orb"><span class="mono pso-k">What we did</span><h3 class="pso-h">Sell by need, and make the store a <em>confident</em> choice</h3><ol class="pso-fixes"><li><b>1</b>We led with needs, and put the selector up front.</li><li><b>2</b>The store got its own path, and a reason to visit.</li><li><b>3</b>Proof and offers now sit next to the price.</li><li><b>4</b>We had to sort out the brand behind the screens too.</li></ol></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="stop" id="process" data-stop="04" data-t="210" data-name="How the work moved">
+  <div class="wrap">
+    <div class="stop-grid">
+      <div class="stop-head">
+        <span class="mono"><span class="dot"></span><span class="t">01:30</span> · 04 · Process</span>
+        <h2>Go wide, then converge</h2>
+      </div>
+      <div class="stop-body">
+        <div class="prose">
+          <p>First we showed the client the art of the possible, then narrowed down to what shoppers needed, what could be built, and what we needed from the brand team. <span class="hl">AI helped me make ideas visible quickly, but the thinking and the decisions were mine.</span></p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:56px;display:flex;flex-direction:column;gap:36px">
+      <figure class="funnel" aria-label="Diverge, then converge">
+        <svg viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#0077C1" stop-opacity=".18"/><stop offset=".45" stop-color="#0077C1" stop-opacity=".5"/><stop offset="1" stop-color="#8A4D9E" stop-opacity=".55"/></linearGradient></defs>
+          <path d="M0 58 C140 58 200 4 375 4 C560 4 600 54 760 60 L1000 62 L1000 68 L760 70 C600 76 560 126 375 126 C200 126 140 72 0 72 Z" fill="url(#fg)"/>
+          <line x1="250" y1="0" x2="250" y2="130" stroke="#DFDBD2"/><line x1="500" y1="0" x2="500" y2="130" stroke="#DFDBD2"/><line x1="750" y1="0" x2="750" y2="130" stroke="#DFDBD2"/>
+        </svg>
+        <figcaption class="mono"><span>Wide</span><span>Narrow</span></figcaption>
+      </figure>
+      <div class="quad">
+        <div><span class="n">1</span><h3>Understand</h3><p>Discovery questions for the CMO, analytics and heatmaps, competitor teardown, journey map, buyer groups.</p></div>
+        <div><span class="n">2</span><h3>Go wide</h3><p>High-fidelity iterations in Figma Make and Claude Design with parallax; 3D layer videos in Flow and Grok; banners and room views in ChatGPT.</p></div>
+        <div><span class="n">3</span><h3>Converge</h3><p>Every idea through three questions: does it help the shopper decide, can the team build it on Shopify, can Sleepwell supply the assets?</p></div>
+        <div><span class="n">4</span><h3>Specify</h3><p>A rebuilt design system with written specs, Figma screens for dev, and content guidance: two or three lines and a visual per feature.</p></div>
+      </div>
+    </div>
+    <div class="stop-grid" style="margin-top:96px">
+      <div class="stop-head"><h2 style="font-size:clamp(26px,2.8vw,36px)">How the decisions were made</h2><p class="quiet" style="font-size:16px;max-width:34ch">Most decisions started with a small observation, and a question worth asking before deciding.</p></div>
+      <div class="stop-body">
+        <div class="tbl"><table class="stack"><thead><tr><th>Noticed</th><th>Asked</th><th>Decided</th></tr></thead><tbody id="dec"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="stop" id="strategy" data-stop="05" data-t="270" data-name="The strategy">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span><span class="t">02:30</span> · 05 · Strategy</span>
+      <h2>How do the website and the stores <em>work together</em>?</h2>
+    </div>
+    <div class="stop-body">
+      <ol class="points">
+        <li><span class="pn">1</span><p><strong>Online first, store as a confident choice.</strong> The site must convert online. The store is offered to people who want to try before they buy, sold on <span class="hl">what only a store can give</span>, and never competes with Add to cart.</p></li>
+        <li><span class="pn">2</span><p><strong>Find your mattress by need, not by name.</strong> The mattress selector, need-based tags and compare come <span class="hl">before brand storytelling</span>.</p></li>
+        <li><span class="pn">3</span><p><strong>Let the product do the talking.</strong> A quiet interface, strong product imagery and benefit-led copy. <span class="hl">The tech story supports the product.</span></p></li>
+      </ol>
+      <div class="brandrev">
+        <span class="mono eyebrow-p">Later · Brand world review</span>
+        <h3 class="br-h">My recommendation: <em>“a sleep tech brand for all”</em></h3>
+        <div class="prose"><p>Sleepwell also pulled me into their brand world review. They were running <span class="hl p">three brand guidelines at once</span>, a 2017 lifestyle one, a human-emotion one and a new comfort-tech one, and they contradicted each other.</p></div>
+        <figure class="shot"><span class="mono label">From my review · three guidelines, three directions</span><div class="screen"><img src="img/brand-three-directions.webp" alt="V1 2017 fluid lifestyle brochures, V2 human emotion ad of a family, V3 comfort tech collage of people sleeping on mattresses" loading="lazy"></div></figure>
+        <div class="br-split"><figure class="venn" aria-label="Where Sleepwell can sit"><svg viewBox="0 0 520 290" role="img" aria-labelledby="vT"><title id="vT">Two circles: lifestyle and emotion, where Wakefit sits, and sleep tech, where The Sleep Company and Eight Sleep sit. Sleepwell sits in the overlap, which nobody owns yet.</title>
+<circle cx="190" cy="160" r="112" fill="#F3EAF7" stroke="#8A4D9E" stroke-width="1.3"/><circle cx="330" cy="160" r="112" fill="#DCEBF7" fill-opacity=".75" stroke="#0077C1" stroke-width="1.3"/>
+<text x="130" y="20" text-anchor="middle" class="vk" fill="#8A4D9E">LIFESTYLE AND EMOTION</text><text x="392" y="20" text-anchor="middle" class="vk" fill="#0077C1">SLEEP TECH</text>
+<text x="130" y="162" text-anchor="middle" class="vn">Wakefit</text><text x="130" y="180" text-anchor="middle" class="vs">youthful</text>
+<text x="384" y="150" text-anchor="middle" class="vn">The Sleep</text><text x="384" y="169" text-anchor="middle" class="vn">Company,</text><text x="384" y="188" text-anchor="middle" class="vn">Eight Sleep</text><text x="384" y="208" text-anchor="middle" class="vs">tech-led</text>
+<text x="260" y="160" text-anchor="middle" class="vn vb">Sleepwell</text><text x="260" y="180" text-anchor="middle" class="vs">open space</text></svg>
+<figcaption>Brands look either youthful or techy. <span class="hl">Nobody owned both yet.</span></figcaption></figure><div class="prose"><p>I suggested moving <span class="hl">towards comfort tech to attract younger shoppers</span>, without losing the families, older buyers and people with back pain who already trust Sleepwell.</p></div></div>
+        <figure class="shot"><span class="mono label">From my review · show tech with restraint</span><div class="screen"><img src="img/brand-glow-vs-grid.webp" alt="Left, not working: a neon glow over a sleeping woman. Right, adopt: the Comfortron grid shown on the mattress itself" loading="lazy"></div><figcaption>The neon glow competes with the mattress. The grid shows the tech and keeps the product in focus.</figcaption></figure>
+        <div class="quad" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><span class="n">A</span><h3>Keep the human emotion</h3><p>Warm, real Indian people and "Did you Sleepwell?". Show youth through content and the tagline: 1 in 5 website users is 45+.</p></div>
+        <div><span class="n">B</span><h3>Show tech with restraint</h3><p>Precision and clarity, like Dyson, Eight Sleep and Whoop, not neon. Keep the Comfortron Grid, redrawn for bright rooms.</p></div>
+        <div><span class="n">C</span><h3>Use the colours in the logo</h3><p>Warm colours as lifestyle accents; blue and purple as tech colours, with tints instead of new blues.</p></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="stop" id="journey" data-stop="06" data-t="330" data-name="The journey">
+  <div class="wrap">
+    <div class="stop-grid">
+      <div class="stop-head">
+        <span class="mono"><span class="dot"></span><span class="t">03:30</span> · 06 · Service blueprint</span>
+        <h2>Where does the <em>store</em> come in?</h2>
+      </div>
+      <div class="stop-body">
+        <div class="prose">
+          <p>Anyone can finish the whole journey online. But at every step there's also <span class="hl p">a clear way into a store</span>, and the store story on each product page is where we hand over people who want to try before they buy.</p>
+          <p>Before designing a single screen, I mapped this end to end: what the shopper does, what each channel offers, and who has to make it work behind the scenes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="jm-wrap">
+      <div class="jm" aria-label="Service blueprint">
+        <div class="jm-head"><span class="mono">Service blueprint · the new journey</span><span class="mono jm-legend"><span><i class="lg lg-on"></i>Online</span> <span><i class="lg lg-st"></i>Store</span></span></div>
+        <figure class="jm-map"><div class="bpf-scroll"><svg class="bpflow" viewBox="0 14 1140 660" role="img" aria-labelledby="bpT bpD" font-family="Roboto,Arial,sans-serif"><title id="bpT">The new Sleepwell buying journey</title><desc id="bpD">From home, the shopper moves through Discover, Choose and Decide, then buys online with delivery home. At each step a dashed purple path leads into a store, where they can try and buy.</desc><defs>
+<marker id="ah-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0077C1"/></marker>
+<marker id="ah-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A4D9E"/></marker>
+</defs><line x1="119.6" y1="536.0" x2="214.8" y2="481.0" stroke="#0077C1" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-b)"/><line x1="289.3" y1="438.0" x2="388.0" y2="381.0" stroke="#0077C1" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-b)"/><line x1="493.7" y1="320.0" x2="569.9" y2="276.0" stroke="#0077C1" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-b)"/><line x1="675.5" y1="215.0" x2="744.8" y2="175.0" stroke="#0077C1" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-b)"/><line x1="294.5" y1="475.0" x2="446.9" y2="563.0" stroke="#8A4D9E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#ah-p)"/><line x1="476.4" y1="370.0" x2="628.8" y2="458.0" stroke="#8A4D9E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#ah-p)"/><line x1="658.2" y1="265.0" x2="810.6" y2="353.0" stroke="#8A4D9E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#ah-p)"/><line x1="459.0" y1="570.0" x2="822.8" y2="360.0" stroke="#8A4D9E" stroke-width="3" stroke-linecap="round"/><line x1="822.8" y1="360.0" x2="944.0" y2="290.0" stroke="#8A4D9E" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-p)"/><circle cx="459.0" cy="570.0" r="4.5" fill="#8A4D9E"/><circle r="5" fill="#0077C1" stroke="#fff" stroke-width="2"><animateMotion dur="8s" repeatCount="indefinite" path="M78,560 L259.86,455 L441.72,350 L623.58,245 L805.44,140"/></circle><circle r="5" fill="#8A4D9E" stroke="#fff" stroke-width="2" visibility="hidden"><set attributeName="visibility" to="visible" begin="2s"/><animateMotion dur="6s" begin="2s" repeatCount="indefinite" path="M459.05,570 L1004.63,255"/></circle><g transform="translate(363.5,530.5)"><rect x="-8" y="-22" width="16" height="22" rx="2.5" fill="#fff" stroke="#8A4D9E" stroke-width="1.6"/><rect x="-4" y="-14" width="8" height="14" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.1"/><circle cx="2" cy="-7" r="1" fill="#8A4D9E"/></g><circle cx="640.9" cy="465.0" r="4.5" fill="#8A4D9E"/><g transform="translate(545.3,425.5)"><rect x="-8" y="-22" width="16" height="22" rx="2.5" fill="#fff" stroke="#8A4D9E" stroke-width="1.6"/><rect x="-4" y="-14" width="8" height="14" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.1"/><circle cx="2" cy="-7" r="1" fill="#8A4D9E"/></g><circle cx="822.8" cy="360.0" r="4.5" fill="#8A4D9E"/><g transform="translate(727.2,320.5)"><rect x="-8" y="-22" width="16" height="22" rx="2.5" fill="#fff" stroke="#8A4D9E" stroke-width="1.6"/><rect x="-4" y="-14" width="8" height="14" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.1"/><circle cx="2" cy="-7" r="1" fill="#8A4D9E"/></g><g transform="translate(78.0,560.0) scale(1.2) translate(-78.0,-560.0)"><polygon points="48.6,560.0 78.0,577.0 78.0,553.0 48.6,536.0" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="78.0,577.0 107.4,560.0 107.4,536.0 78.0,553.0" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="48.6,536.0 78.0,519.0 107.4,536.0 78.0,553.0" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="48.6,536.0 78.0,553.0 63.3,526.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="63.3,526.5 92.7,509.5 107.4,536.0 78.0,553.0" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="89.2,570.5 96.3,566.5 96.3,551.6 89.2,555.7" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="57.4,555.5 66.2,560.6 66.2,552.2 57.4,547.1" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><g fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M26.0,566.0 L27.0,550.0 M38.0,566.0 L37.0,550.0"/><path d="M24.0,552.0 Q23.0,532.0 32.0,531.0 Q41.0,532.0 40.0,552.0 Z" fill="#EAF3FB"/><circle cx="32.0" cy="524.0" r="6.5"/></g></g><g transform="translate(259.9,455.0) scale(1.2) translate(-259.9,-455.0)"><polygon points="245.1,448.5 271.1,463.5 271.1,409.5 245.1,394.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="271.1,463.5 275.4,461.0 275.4,407.0 271.1,409.5" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="245.1,394.5 249.5,392.0 275.4,407.0 271.1,409.5" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="247.7,445.0 268.5,457.0 268.5,412.0 247.7,400.0" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="250.3,417.5 265.9,426.5 265.9,415.5 250.3,406.5" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="250.3,427.5 260.7,433.5 260.7,428.5 250.3,422.5" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="250.3,442.5 265.9,451.5 265.9,442.5 250.3,433.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /></g><g transform="translate(441.7,350.0) scale(1.2) translate(-441.7,-350.0)"><polygon points="394.1,345.5 449.5,377.5 449.5,373.5 394.1,341.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="449.5,377.5 489.3,354.5 489.3,350.5 449.5,373.5" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="394.1,341.5 433.9,318.5 489.3,350.5 449.5,373.5" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="407.9,341.5 433.9,326.5 475.5,350.5 449.5,365.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="433.9,318.5 489.3,350.5 489.3,302.5 433.9,270.5" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="438.3,316.0 485.0,343.0 485.0,304.0 438.3,277.0" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="444.3,290.5 479.0,310.5 479.0,304.5 444.3,284.5" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="444.3,300.5 479.0,320.5 479.0,314.5 444.3,294.5" fill="#0077C1" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="444.3,310.5 479.0,330.5 479.0,324.5 444.3,304.5" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /></g><g transform="translate(623.6,245.0) scale(1.2) translate(-623.6,-245.0)"><polygon points="571.6,252.0 611.5,275.0 611.5,259.0 571.6,236.0" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="611.5,275.0 675.5,238.0 675.5,222.0 611.5,259.0" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="571.6,236.0 635.7,199.0 675.5,222.0 611.5,259.0" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><line x1="571.6" y1="246.0" x2="611.5" y2="269.0" stroke="#0077C1" stroke-width="1.1" stroke-linecap="round" /><line x1="611.5" y1="269.0" x2="675.5" y2="232.0" stroke="#0077C1" stroke-width="1.1" stroke-linecap="round" /><line x1="571.6" y1="241.0" x2="611.5" y2="264.0" stroke="#0077C1" stroke-width="1.1" stroke-linecap="round" /><line x1="611.5" y1="264.0" x2="675.5" y2="227.0" stroke="#0077C1" stroke-width="1.1" stroke-linecap="round" /><polygon points="563.0,224.0 585.5,237.0 585.5,203.0 563.0,190.0" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><path d="M567.3,198.1 L568.2,200.3 L570.5,200.4 L568.7,202.0 L569.3,204.3 L567.3,203.0 L565.3,204.3 L565.8,202.0 L564.1,200.4 L566.4,200.3Z" fill="#0077C1"/><path d="M574.2,202.1 L575.1,204.3 L577.5,204.4 L575.7,206.0 L576.2,208.3 L574.2,207.0 L572.2,208.3 L572.8,206.0 L571.0,204.4 L573.3,204.3Z" fill="#0077C1"/><path d="M581.1,206.1 L582.0,208.3 L584.4,208.4 L582.6,210.0 L583.1,212.3 L581.1,211.0 L579.1,212.3 L579.7,210.0 L577.9,208.4 L580.2,208.3Z" fill="#0077C1"/><polyline points="568.2,214.0 572.5,221.5 580.3,217.0" fill="none" stroke="#0077C1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(805.4,140.0) scale(1.1) translate(-805.4,-140.0)"><polygon points="756.9,152.0 784.7,168.0 784.7,130.0 756.9,114.0" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="784.7,168.0 836.6,138.0 836.6,100.0 784.7,130.0" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="756.9,114.0 808.9,84.0 836.6,100.0 784.7,130.0" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="810.6,121.0 838.3,137.0 838.3,111.0 810.6,95.0" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="838.3,137.0 857.4,126.0 857.4,100.0 838.3,111.0" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="810.6,95.0 829.7,84.0 857.4,100.0 838.3,111.0" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="841.8,122.0 853.9,115.0 853.9,105.0 841.8,112.0" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><ellipse cx="795.0" cy="162.0" rx="6" ry="7" fill="#fff" stroke="#0077C1" stroke-width="1.6"/><ellipse cx="826.2" cy="144.0" rx="6" ry="7" fill="#fff" stroke="#0077C1" stroke-width="1.6"/><ellipse cx="847.0" cy="132.0" rx="6" ry="7" fill="#fff" stroke="#0077C1" stroke-width="1.6"/><polygon points="802.0,146.0 819.3,136.0 819.3,120.0 802.0,130.0" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><line x1="810.6" y1="141.0" x2="810.6" y2="125.0" stroke="#0077C1" stroke-width="1.1" stroke-linecap="round" /></g><g transform="translate(907.6,81.0) scale(1.1) translate(-907.6,-81.0)"><polygon points="878.2,81.0 901.7,94.6 901.7,75.4 878.2,61.8" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="901.7,94.6 925.3,81.0 925.3,61.8 901.7,75.4" fill="#D6E8F6" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="878.2,61.8 901.7,48.2 925.3,61.8 901.7,75.4" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="878.2,61.8 901.7,75.4 890.0,54.2" fill="#EAF3FB" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="890.0,54.2 913.5,40.6 925.3,61.8 901.7,75.4" fill="#FFFFFF" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="910.7,89.4 916.3,86.2 916.3,74.3 910.7,77.5" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /><polygon points="885.3,77.4 892.3,81.5 892.3,74.8 885.3,70.7" fill="#fff" stroke="#0077C1" stroke-width="1.6" stroke-linejoin="round" /></g><g transform="translate(1004.6,255.0) scale(1.15) translate(-1004.6,-255.0)"><polygon points="938.8,261.0 994.2,293.0 994.2,245.0 938.8,213.0" fill="#F3EAF7" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="994.2,293.0 1070.4,249.0 1070.4,201.0 994.2,245.0" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="938.8,213.0 1015.0,169.0 1070.4,201.0 994.2,245.0" fill="#FFFFFF" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="958.8,272.5 974.3,281.5 974.3,251.7 958.8,242.8" fill="#fff" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="1007.9,277.1 1056.7,248.9 1056.7,223.3 1007.9,251.5" fill="#fff" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="1014.0,271.6 1050.6,250.4 1050.6,243.4 1014.0,264.6" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="994.2,254.0 1070.4,210.0 1070.4,201.0 994.2,245.0" fill="#E4D2EC" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /><polygon points="1009.5,236.2 1055.2,209.8 1055.2,194.8 1009.5,221.2" fill="#fff" stroke="#8A4D9E" stroke-width="1.6" stroke-linejoin="round" /></g><g class="bp-l"><rect x="8" y="596" width="150" height="34" fill="#fff" stroke="#0077C1" stroke-width="1.5"/><circle cx="26" cy="613" r="10.5" fill="#0077C1"/><text x="26" y="613.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">0</text><text x="44" y="614" dominant-baseline="middle" font-size="16" font-weight="500" fill="#0077C1">At home</text><text x="10" y="650" font-size="14" fill="#1E2A36">Sees an ad, or searches</text><text x="10" y="669" font-size="14" fill="#1E2A36">for a mattress</text></g><g class="bp-l"><rect x="89.86000000000001" y="287.0" width="170" height="34" fill="#fff" stroke="#0077C1" stroke-width="1.5"/><circle cx="107.86000000000001" cy="304.0" r="10.5" fill="#0077C1"/><text x="107.86000000000001" y="304.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">1</text><text x="125.86000000000001" y="305.0" dominant-baseline="middle" font-size="16" font-weight="500" fill="#0077C1">Discover</text><text x="91.86000000000001" y="341.0" font-size="14" fill="#1E2A36">Products by the 2nd scroll,</text><text x="91.86000000000001" y="360.0" font-size="14" fill="#1E2A36">and why shop online or in store</text></g><g class="bp-l"><rect x="261.71999999999997" y="190.0" width="170" height="34" fill="#fff" stroke="#0077C1" stroke-width="1.5"/><circle cx="279.71999999999997" cy="207.0" r="10.5" fill="#0077C1"/><text x="279.71999999999997" y="207.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">2</text><text x="297.71999999999997" y="208.0" dominant-baseline="middle" font-size="16" font-weight="500" fill="#0077C1">Choose</text><text x="263.71999999999997" y="244.0" font-size="14" fill="#1E2A36">Selector, need tags, series</text><text x="263.71999999999997" y="263.0" font-size="14" fill="#1E2A36">and compare</text></g><g class="bp-l"><rect x="433.58000000000004" y="95.0" width="170" height="34" fill="#fff" stroke="#0077C1" stroke-width="1.5"/><circle cx="451.58000000000004" cy="112.0" r="10.5" fill="#0077C1"/><text x="451.58000000000004" y="112.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">3</text><text x="469.58000000000004" y="113.0" dominant-baseline="middle" font-size="16" font-weight="500" fill="#0077C1">Decide</text><text x="435.58000000000004" y="149.0" font-size="14" fill="#1E2A36">Layers, reviews and offers</text><text x="435.58000000000004" y="168.0" font-size="14" fill="#1E2A36">next to the price</text></g><g class="bp-l"><rect x="955.4399999999999" y="70.0" width="160" height="34" fill="#fff" stroke="#0077C1" stroke-width="1.5"/><circle cx="973.4399999999999" cy="87.0" r="10.5" fill="#0077C1"/><text x="973.4399999999999" y="87.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">4a</text><text x="991.4399999999999" y="88.0" dominant-baseline="middle" font-size="16" font-weight="500" fill="#0077C1">Buy online</text><text x="957.4399999999999" y="124.0" font-size="14" fill="#1E2A36">EMI, bank offers and</text><text x="957.4399999999999" y="143.0" font-size="14" fill="#1E2A36">the 100-day trial</text></g><g class="bp-l"><rect x="964.6199999999999" y="333.0" width="160" height="34" fill="#fff" stroke="#8A4D9E" stroke-width="1.5"/><circle cx="982.6199999999999" cy="350.0" r="10.5" fill="#8A4D9E"/><text x="982.6199999999999" y="350.5" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#fff">4b</text><text x="1000.6199999999999" y="351.0" dominant-baseline="middle" font-size="16" font-weight="500" fill="#8A4D9E">Try in store</text><text x="966.6199999999999" y="387.0" font-size="14" fill="#1E2A36">Advice, feel, measure,</text><text x="966.6199999999999" y="406.0" font-size="14" fill="#1E2A36">then buy</text></g><text x="309.0" y="610.0" font-size="14" font-weight="500" fill="#8A4D9E">A way into a store</text><text x="309.0" y="629.0" font-size="14" fill="#1E2A36">at every step: find store,</text><text x="309.0" y="648.0" font-size="14" fill="#1E2A36">store story, book a visit</text></svg></div><figcaption class="jm-key"><span class="mono">How to read it</span>
+          <p><b class="b">Blue</b> is the online path, from home to delivery. Anyone can finish it without visiting a store.</p>
+          <p><b class="p">Purple</b> is the way into a store. A door opens at every step and leads to one visit: try, measure, buy.</p>
+          <p>The numbers match the columns below, which show who makes each step work.</p>
+        </figcaption></figure>
+        <div class="jm-cols">
+        <article class="jc">
+          <header><span class="jn">1</span><span class="mono">Discover</span></header>
+          <h3>Lands from an ad or search and looks at what’s on offer</h3>
+          <dl>
+            <div class="r on"><dt>Online</dt><dd>Products by the 2nd scroll, and why shop online</dd></div>
+            <div class="r st"><dt>Store</dt><dd>“Find store” in the nav, and why shop in store</dd></div>
+          </dl>
+          <footer><span class="who" aria-hidden="true">C</span><span><b>Content team</b> · banners, room views, short copy</span></footer>
+        </article>
+        <article class="jc">
+          <header><span class="jn">2</span><span class="mono">Choose</span></header>
+          <h3>Looks for the right mattress for their need and budget</h3>
+          <dl>
+            <div class="r on"><dt>Online</dt><dd>Mattress selector, need tags, series, compare</dd></div>
+            <div class="r st"><dt>Store</dt><dd>Store finder with photos and directions</dd></div>
+          </dl>
+          <footer><span class="who" aria-hidden="true">D</span><span><b>Dev team</b> · quiz answers mapped to products</span></footer>
+        </article>
+        <article class="jc">
+          <header><span class="jn">3</span><span class="mono">Decide</span></header>
+          <h3>Weighs comfort, price and trust</h3>
+          <dl>
+            <div class="r on"><dt>Online</dt><dd>Benefits, layers, reviews and offers near the price</dd></div>
+            <div class="r st"><dt>Store</dt><dd>Store story on every product page: advise, feel, measure, book a visit</dd></div>
+          </dl>
+          <footer><span class="who" aria-hidden="true">B</span><span><b>Brand manager</b> · specs, reviews, offers</span></footer>
+        </article>
+        <article class="jc jc-st">
+          <header><span class="jn">4</span><span class="mono">Buy online or visit</span></header>
+          <h3>Pays online, or goes to try it first</h3>
+          <dl>
+            <div class="r on"><dt>Online</dt><dd><b>4a</b> Checkout with EMI, bank offers and the 100-day trial</dd></div>
+            <div class="r st"><dt>Store</dt><dd><b>4b</b> Expert advice in store: try, measure, buy</dd></div>
+          </dl>
+          <footer><span class="who" aria-hidden="true">S</span><span><b>Store team</b> · visit bookings <span class="flag">CHECK</span></span></footer>
+        </article>
+        </div>
+      </div>
+      <p class="bp-note">The hand-over between the two happens on the product page, where every mattress asks: “want to try it first?”</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="stop" id="touchpoints" data-stop="07" data-t="390" data-name="What changed">
+  <div class="wrap stop-grid">
+    <div class="stop-head sticky">
+      <span class="mono"><span class="dot"></span><span class="t">04:30</span> · 07 · Design</span>
+      <h2>How did we build the <em>new</em> Sleepwell?</h2>
+      <nav class="qnav" aria-label="Shopper questions"><span class="mono">Jump to a question</span><ol><li><a href="#q-where">"Where are the mattresses?"</a></li><li><a href="#q-which">"Which one is right for me?"</a></li><li><a href="#q-believe">"Why should I believe this?"</a></li><li><a href="#q-store">"Why would I go to a store?"</a></li><li><a href="#q-button">"Which button do I press?"</a></li></ol></nav>
+    </div>
+    <div class="stop-body">
+
+      <div class="prose"><p>I audited the old site against Wakefit, The Sleep Company and Duroflex, and grouped what got in the way into five themes: navigation, information hierarchy, product discovery, content density, and an in-store experience the site never used. The changes below follow the questions a shopper would ask.</p></div>
+
+      <article class="decision" id="q-where">
+        <div class="dec-top"><h3>"Where are the mattresses?"</h3></div>
+        <figure class="shot bf">
+          <span class="mono label">Before · Home page, numbered by scroll</span>
+          <div class="film" tabindex="0" role="region" aria-label="Old home page, scroll by scroll"><figure class="fr"><span class="fn">1</span><img src="img/before-home-1.webp" alt="Old home page, scroll 1: Offer banner, brand first" loading="lazy"><figcaption>Offer banner, brand first</figcaption></figure><figure class="fr"><span class="fn">2</span><img src="img/before-home-2.webp" alt="Old home page, scroll 2: Trust strip and a new launch" loading="lazy"><figcaption>Trust strip and a new launch</figcaption></figure><figure class="fr"><span class="fn">3</span><img src="img/before-home-3.webp" alt="Old home page, scroll 3: 50 years" loading="lazy"><figcaption>50 years</figcaption></figure><figure class="fr"><span class="fn">4</span><img src="img/before-home-4.webp" alt="Old home page, scroll 4: 1.2 crore customers" loading="lazy"><figcaption>1.2 crore customers</figcaption></figure><figure class="fr"><span class="fn">6</span><img src="img/before-home-6.webp" alt="Old home page, scroll 6: We make our own foam" loading="lazy"><figcaption>We make our own foam</figcaption></figure><figure class="fr"><span class="fn">7</span><img src="img/before-home-7.webp" alt="Old home page, scroll 7: Innovations" loading="lazy"><figcaption>Innovations</figcaption></figure><figure class="fr hit"><span class="fn">8</span><img src="img/before-home-8.webp" alt="Old home page, scroll 8: Shop by need, and still no mattress" loading="lazy"><figcaption>Shop by need, and still no mattress</figcaption></figure></div>
+        </figure>
+        <figure class="shot bf"><span class="mono label">Audit · The hero banner, annotated</span><div class="screen before"><img src="img/before-audit.webp" alt="Old hero banner with sticky notes: lack of clarity of value proposition, visuals that look clickable but are not, scattered messaging, strong focus on brand positioning, no immediate user benefit, no consistent call to action" loading="lazy"></div><figcaption>From my audit: scattered messaging, visuals that look clickable but aren't, and no clear call to action.</figcaption></figure>
+        <figure class="shot">
+          <span class="mono label">After · Home page</span>
+          <div class="screen blue tall"><img src="img/home-top.webp" alt="Home page with why shop in store and why shop online side by side, categories and product cards" loading="lazy"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>Competitors led with the products people came for. Sleepwell led with its brand story: offers, 50 years, 1.2 crore customers, how the foam is made. <span class="hl">You had to scroll nine times to see a single mattress</span>, and the store locator got lost inside the product menus.</p>
+          <p><b>After</b>"Why shop in store" and "Why shop online" now sit side by side in the first scroll, Find store is right in the nav, and categories and products show up by the second scroll.</p>
+          <p class="impact"><b>Impact</b>You see mattresses straight away, and both ways of buying get equal weight.</p>
+        </div>
+      </article>
+
+      <article class="decision" id="q-which">
+        <div class="dec-top"><h3>"Which one is right for me?"</h3></div>
+        <figure class="shot bf"><span class="mono label">Before · The mattress menu, with the selector as one button</span><div class="screen before"><img src="img/before-menu.webp" alt="Old mattress menu: shop by need, user, tech, price and size, with the mattress selector as one button at the top" loading="lazy"></div></figure>
+        <div class="pair">
+          <figure class="shot"><span class="mono label">Mattress selector</span><div class="screen"><img src="img/home-mattress-selector.webp" alt="Mattress selector section" loading="lazy"></div></figure>
+          <figure class="shot"><span class="mono label">Listing page</span><div class="screen"><img src="img/plp.webp" alt="Listing page with need-based tags" loading="lazy"></div></figure>
+        </div>
+        <div class="copy">
+          <p><b>Before</b>Five "Shop by" columns, each with product counts, made the menu slow to scan. People searched by size and by their problem, but products only had names, no descriptions. The mattress selector, the one tool that could guide them, was a single button above it all, while competitors were guiding shoppers with personalised recommendations.</p>
+          <p><b>After</b><span class="hl">The selector, brought up front</span>: a short quiz on how you sleep, why you're buying and your budget, mapped to the right products. Cards now show need-based tags, benefits, discounts and reviews, with Compare right above them.</p>
+        </div>
+        <div class="pair">
+          <figure class="shot"><span class="mono label">Compare, up to three side by side</span><div class="screen"><img src="img/compare.webp" alt="Compare table" loading="lazy"></div></figure>
+          <figure class="shot"><span class="mono label">Build my mattress, no longer hidden</span><div class="screen"><img src="img/build-my-mattress.webp" alt="Build my mattress step 1" loading="lazy"></div><figcaption>A feature no competitor offered: size, firmness, layers, fabric, summary.</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="decision" id="q-believe">
+        <div class="dec-top"><h3>"Why should I believe this?"</h3></div>
+        <figure class="shot bf"><span class="mono label">Before · Product page, features and what goes inside</span><div class="screen before"><img src="img/before-pdp-inside.webp" alt="Old product page: feature icons and a five-layer stack with long technical descriptions" loading="lazy"></div></figure>
+        <figure class="shot">
+          <span class="mono label">After · Product page</span>
+          <div class="screen blue tall"><img src="img/pdp-top.webp" alt="Product page top with section tabs and offers" loading="lazy"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>Long technical text, no ratings or reviews, and the trial and warranty nowhere in sight. Competitors put these trust signals near the top, along with demos and a call to visit a store.</p>
+          <p><b>After</b>Sticky tabs let you jump to details, what's inside, features, reviews and buying in store. Offers and EMI sit right by the price. And instead of a wall of text, <span class="hl">the layers open one at a time</span>, each saying what it is and how it helps you.</p>
+        </div>
+        <figure class="shot"><span class="mono label">Layers, explained one at a time</span><div class="screen"><img src="img/pdp-layers.webp" alt="Layers accordion" loading="lazy"></div></figure>
+      </article>
+
+      <article class="decision" id="q-store">
+        <div class="dec-top"><h3>"Why would I go to a store?"</h3></div>
+        <figure class="shot">
+          <span class="mono label">Store story, on every product page</span>
+          <div class="screen blue"><img src="img/pdp-store-story.webp" alt="Store story on the product page: advise, feel, measure" loading="lazy"></div>
+        </figure>
+        <div class="copy">
+          <p><b>Before</b>A store visit felt abstract. The store cards gave an address, with no photos, ratings or reason to go, while competitors turned finding a store into booking a visit.</p>
+          <p><b>After</b>The store story answers <span class="hl">"why should I go?" right when people are unsure</span>: a sleep expert advises you, you feel the mattress yourself, and they measure it to your bed frame. The store finder then shows stores near you, with photos, timings, Book a visit and directions.</p>
+          <p class="impact"><b>Impact</b>The store stopped being an address and became a reason to visit.</p>
+        </div>
+        <figure class="shot"><span class="mono label">Store finder · scroll inside</span><div class="screen tall"><img src="img/store-finder.webp" alt="Store finder page with nearby stores, booking and the three-step store experience" loading="lazy"></div></figure>
+      </article>
+
+      <article class="decision" id="q-button">
+        <div class="dec-top"><h3>"Which button do I press?"</h3></div>
+        <figure class="shot bf"><span class="mono label">Before · The same two buttons, twice on one screen</span><div class="screen before"><img src="img/before-pdp.webp" alt="Old product page: Add to cart and Buy now beside the gallery, again in a sticky bar, plus a Buy on EMI button and benefits in six colours" loading="lazy"></div></figure>
+        <figure class="shot"><span class="mono label">Design system · buttons and tags</span><div class="screen"><img src="img/design-system-buttons-tags.webp" alt="Button and tag specifications" loading="lazy"></div></figure>
+        <div class="copy">
+          <p><b>Before</b>Add to cart and Buy now showed up twice on one screen, next to a Buy on EMI button, all in similar blues. Button styles changed from section to section, and icons came from different sets.</p>
+          <p><b>After</b>A rebuilt system with <span class="hl">clear primary and secondary actions</span>, one icon family and consistent type, kept quiet so the product photos do the talking.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="stop" id="tradeoffs" data-stop="08" data-t="450" data-name="Trade-offs">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span><span class="t">05:30</span> · 08 · Trade-offs</span>
+      <h2>What <em>trade-offs</em> did we make, and why?</h2>
+      <figure class="illo" aria-label="Weighing the trade-offs"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="ilC"><title id="ilC">A balance rocking between a wishlist (a 3D store) and what the team could build, until it settles level</title><polygon class="w k" points="158.0,252.0 210.0,282.0 210.0,272.0 158.0,242.0"/><polygon class="t k" points="210.0,282.0 262.0,252.0 262.0,242.0 210.0,272.0"/><polygon class="p k" points="158.0,242.0 210.0,212.0 262.0,242.0 210.0,272.0"/><line class="k" x1="210.0" y1="242.0" x2="210" y2="120"/><polygon class="b k" points="202,126 218,126 210,114"/><g><line class="beam" x1="85" y1="120" x2="335" y2="120"/><circle class="w k" cx="210" cy="120" r="4"/><animateTransform attributeName="transform" type="rotate" values="9 210 120;-6 210 120;3.5 210 120;-1.5 210 120;0 210 120;0 210 120" keyTimes="0;.2;.4;.6;.8;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;0 0 1 1" dur="7s" repeatCount="indefinite"/></g><g><line class="k" x1="59" y1="178" x2="85" y2="120"/><line class="k" x1="111" y1="178" x2="85" y2="120"/><ellipse class="w k" cx="85" cy="180" rx="34" ry="9"/><polygon class="ps k" points="60.8,178.0 85.0,192.0 85.0,166.0 60.8,152.0"/><polygon class="ps2 k" points="85.0,192.0 109.2,178.0 109.2,152.0 85.0,166.0"/><polygon class="w k" points="60.8,152.0 85.0,138.0 109.2,152.0 85.0,166.0"/><polygon class="w k" points="69.4,183.0 76.3,187.0 76.3,173.0 69.4,169.0"/><text class="lb" x="85" y="208" text-anchor="middle">WISHLIST</text><animateTransform attributeName="transform" type="translate" values="0,-19.6;0,13.1;0,-7.6;0,3.3;0,-0.0;0,-0.0" keyTimes="0;.2;.4;.6;.8;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;0 0 1 1" dur="7s" repeatCount="indefinite"/></g><g><line class="k" x1="309" y1="178" x2="335" y2="120"/><line class="k" x1="361" y1="178" x2="335" y2="120"/><ellipse class="w k" cx="335" cy="180" rx="34" ry="9"/><polygon class="w k" points="310.8,180.0 331.5,192.0 331.5,174.0 310.8,162.0"/><polygon class="t k" points="331.5,192.0 359.2,176.0 359.2,158.0 331.5,174.0"/><polygon class="p k" points="310.8,162.0 338.5,146.0 359.2,158.0 331.5,174.0"/><polyline class="tk" points="315.9,175.0 320.3,181.5 327.2,176.5"/><text class="lb" x="335" y="208" text-anchor="middle">BUILDABLE</text><animateTransform attributeName="transform" type="translate" values="0,19.6;0,-13.1;0,7.6;0,-3.3;0,0.0;0,0.0" keyTimes="0;.2;.4;.6;.8;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;0 0 1 1" dur="7s" repeatCount="indefinite"/></g><text class="lb" x="210" y="98" text-anchor="middle">THE CMO’S CALL</text></svg></div><figcaption class="illo-cap mono"><span>05:30</span><span>Wishlist against buildable</span></figcaption></figure>
+      <p class="quiet" style="font-size:16px;max-width:34ch">The CMO had the final say. I made my case for each trade-off, one at a time.</p>
+    </div>
+    <div class="stop-body">
+      <div class="tbl"><table class="stack"><thead><tr><th>Who</th><th>What they wanted</th><th>What it meant</th></tr></thead><tbody>
+        <tr><td>CMO</td><td>A premium, Apple-like site; more store visits; a 3D store element</td><td>Ambition ran ahead of build capacity and load time</td></tr>
+        <tr><td>D2C team</td><td>Online sales protected</td><td>The store push couldn't overshadow buying online</td></tr>
+        <tr><td>VP Marketing, brand manager, content</td><td>Accurate specs and copy; new banners and room views</td><td>Content limited what could ship, so I asked for short copy with visuals</td></tr>
+        <tr><td>In-house dev team</td><td>Something they could build on Shopify</td><td>Many interactions became simpler, buildable patterns</td></tr>
+      </tbody></table></div>
+      <div class="rows"><div><h3>No 3D store in the corner</h3><p>The CMO wanted a 3D store fixed on every screen. I felt it would pull attention away from the products and <span class="hl">slow down a site that's mostly used on phones</span>. It took a long discussion, but we gave the store proper entry points instead.</p></div><div><h3>The Apple-style story, explored and cut</h3><p>Parallax layers and 3D layer videos for an Apple-style story. They didn't convince the client, and dev and asset limits ruled most of it out anyway. The goal, helping people understand the layers, <span class="hl">lives on in a simple accordion</span>.</p></div><div><h3>Selector as a section, with its old name</h3><p>I pitched a chat-style "Comfort assistant". The CMO preferred a visible section on the home page and kept the name "Mattress selector", <span class="hl">which customers already knew</span>. Fair call.</p></div></div>
+      <div class="ledger">
+        <div class="c1"><span class="mono">Shipped</span><ul><li>Products by the 2nd scroll</li><li>Series-based navigation</li><li>Find store in the nav; store finder with booking</li><li>Why shop in store and online</li><li>Store story on product pages</li><li>Need tags, new cards, reviews up front</li><li>Selector and build my mattress up front</li><li>Compare from listing and product pages</li><li>New design system</li></ul></div>
+        <div class="c2"><span class="mono">Simplified or pending</span><ul><li>Layers as an accordion, not interactive</li><li>New banners: some live, some pending</li><li>Room views</li><li>Bento grid of series</li><li>Tech explainer videos</li></ul></div>
+        <div class="c3"><span class="mono">Not adopted</span><ul><li>3D store element, dropped on my advice</li><li>Apple-style parallax and 3D layer videos</li><li>Chat-style "Comfort assistant"</li><li>Video testimonials: none existed yet</li></ul></div>
+      </div>
+      <div class="prose">
+        <p><strong>Art direction, alongside.</strong> The old photos showed a bed on a white background, which doesn't sell a premium product. I suggested real, luxurious rooms with small tech cues, like a smartwatch on the bedside table, so people can picture the life the mattress fits into. We explored banner directions with ChatGPT, which the team then rebuilt with real product shots, and turned references into concepts for smart stores.</p>
+      </div>
+      <figure class="shot"><span class="mono label">Smart store panel · concept direction</span><div class="screen blue"><img src="img/smart-store.webp" alt="Smart store panel concept" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="stop" id="outcomes" data-stop="09" data-t="510" data-name="Did it work?">
+  <div class="wrap stop-grid">
+    <div class="stop-head">
+      <span class="mono"><span class="dot"></span><span class="t">06:30</span> · 09 · Outcomes</span>
+      <h2>So, did it work?</h2>
+      <figure class="illo" aria-label="Waking up"><div class="illo-stage"><svg class="il" viewBox="0 0 420 330" role="img" aria-labelledby="ilD"><title id="ilD">A bed at sunrise: the z's fade as the sun comes up in the window, and the bedside clock reads 7 AM</title><polygon class="wall" points="60.0,250.0 233.2,150.0 233.2,0.0 60.0,100.0"/><clipPath id="ilDwin"><polygon points="120.6,155.0 181.2,120.0 181.2,55.0 120.6,90.0"/></clipPath><polygon class="sky k" points="120.6,155.0 181.2,120.0 181.2,55.0 120.6,90.0"/><g clip-path="url(#ilDwin)"><circle class="sun" cx="150.9" cy="157.5" r="16"><animate attributeName="cy" values="167.5;115.5;115.5" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></circle></g><polygon class="k" fill="none" points="120.6,155.0 181.2,120.0 181.2,55.0 120.6,90.0"/><line class="k" x1="150.9" y1="137.5" x2="150.9" y2="72.5"/><line class="k" x1="120.6" y1="123.0" x2="181.2" y2="88.0"/><polygon class="floor" points="60.0,250.0 233.2,150.0 363.1,225.0 189.9,325.0"/><polygon class="w k" points="221.1,187.0 290.4,227.0 290.4,181.0 221.1,141.0"/><polygon class="t k" points="290.4,227.0 295.6,224.0 295.6,178.0 290.4,181.0"/><polygon class="p k" points="221.1,141.0 226.3,138.0 295.6,178.0 290.4,181.0"/><polygon class="p k" points="99.8,257.0 169.1,297.0 169.1,283.0 99.8,243.0"/><polygon class="p2 k" points="169.1,297.0 290.4,227.0 290.4,213.0 169.1,283.0"/><polygon class="w k" points="99.8,243.0 221.1,173.0 290.4,213.0 169.1,283.0"/><polygon class="t k" points="103.3,243.0 169.1,281.0 169.1,265.0 103.3,227.0"/><polygon class="b k" points="169.1,281.0 286.9,213.0 286.9,197.0 169.1,265.0"/><polygon class="w k" points="103.3,227.0 221.1,159.0 286.9,197.0 169.1,265.0"/><line class="wline" x1="169.1" y1="275.0" x2="286.9" y2="207.0"/><line class="wline" x1="169.1" y1="270.0" x2="286.9" y2="202.0"/><polygon class="w k" points="202.9,182.5 246.2,207.5 246.2,199.5 202.9,174.5"/><polygon class="w k" points="246.2,207.5 272.2,192.5 272.2,184.5 246.2,199.5"/><polygon class="w k" points="202.9,174.5 228.9,159.5 272.2,184.5 246.2,199.5"/><polygon class="ps k" points="105.9,224.5 173.4,263.5 173.4,258.5 105.9,219.5"/><polygon class="pu k" points="173.4,263.5 242.7,223.5 242.7,218.5 173.4,258.5"/><polygon class="ps k" points="105.9,219.5 175.2,179.5 242.7,218.5 173.4,258.5"/><polygon class="w k" points="290.4,213.0 312.9,226.0 312.9,196.0 290.4,183.0"/><polygon class="t k" points="312.9,226.0 335.4,213.0 335.4,183.0 312.9,196.0"/><polygon class="p k" points="290.4,183.0 312.9,170.0 335.4,183.0 312.9,196.0"/><polygon class="ink k" points="300.7,181.0 316.3,190.0 316.3,178.0 300.7,169.0"/><polygon class="ink k" points="316.3,190.0 323.3,186.0 323.3,174.0 316.3,178.0"/><polygon class="ink k" points="300.7,169.0 307.7,165.0 323.3,174.0 316.3,178.0"/><text class="clk" x="297.5" y="181.5" transform="rotate(30 308.5 179.5)">07:00</text><text class="zz" x="231.5" y="145.0" font-size="13">z<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.4;.55;1" dur="6s" begin="0.00s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0,0;0,-14;0,-14" keyTimes="0;.55;1" dur="6s" begin="0.00s" repeatCount="indefinite"/></text><text class="zz" x="245.5" y="131.0" font-size="11">z<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.4;.55;1" dur="6s" begin="0.25s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0,0;0,-14;0,-14" keyTimes="0;.55;1" dur="6s" begin="0.25s" repeatCount="indefinite"/></text><text class="zz" x="257.5" y="117.0" font-size="9">z<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.4;.55;1" dur="6s" begin="0.50s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0,0;0,-14;0,-14" keyTimes="0;.55;1" dur="6s" begin="0.50s" repeatCount="indefinite"/></text><text class="lb" x="150.9" y="53.5" text-anchor="middle">07:00 · WAKE UP</text></svg></div><figcaption class="illo-cap mono"><span>06:30</span><span>Waking up to the new site</span></figcaption></figure>
+      <p class="quiet" style="font-size:16px;max-width:34ch">We don't have launch numbers yet. So here's what changed on the site, and what the client told us.</p>
+    </div>
+    <div class="stop-body">
+      <div class="nums">
+        <div><span class="big">9th → 2nd</span><p>Scroll where products first appear on the home page.</p><span class="how">Counted on the old and new home page</span></div>
+        <div><span class="big">2 paths</span><p>Buy online or try in store, offered at every stage of the journey.</p><span class="how">From the service blueprint</span></div>
+        <div><span class="big">Better</span><p>Conversion, as the CMO reports after launch. <span class="flag">Ask for figures</span></p><span class="how">Client-reported, not measured by me</span></div>
+      </div>
+      <div class="prose">
+        <p>The CMO told us the site experience and the way people see the brand have both gone up, and that Sleepwell now feels <span class="hl">at par with its competitors</span> in how it sells and how it talks to younger shoppers.</p>
+        <p>It also led to more work: Sleepwell brought me into their brand world review and smart store discussions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band field alt" id="learned" data-stop="10" data-t="540" data-name="Wake up">
+  <div class="wrap">
+    <span class="mono">07:00 · 10 · What it taught me</span>
+    <h2>What did I learn <em>at Sleepwell?</em></h2>
+    <div class="band-grid">
+      <div class="lesson"><span class="ln">01</span><h3>A redesign alone wasn't enough</h3><p>If Sleepwell wanted to reposition itself, we had to start with strategy: how the content is structured, how the brand shows up, and how online and stores work together.</p></div>
+      <div class="lesson"><span class="ln">02</span><h3>The organisation shapes the service</h3><p>Dev skills, content and the CMO's taste shaped the result as much as user needs did. Next time, I'd map what the team can build and supply before exploring this wide.</p></div>
+      <div class="lesson"><span class="ln">03</span><h3>Every visual needs a reason</h3><p>This was a very visual project, and it trained me to back every choice with the user need or business goal behind it. AI helped explore more, but the judgment stayed human.</p></div>
+      <div class="lesson"><span class="ln">04</span><h3>What's next</h3><p>Test the store handover with real shoppers and store staff, track bookings all the way to visits, and design the in-store half too, so both channels feel like one service.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap stop-grid">
+    <div class="stop-head"><span class="mono"><span class="dot"></span>Good morning</span></div>
+    <div class="stop-body">
+      <p class="big-line">The brief asked the website to send people to a store. We ended up with one service where <em>both channels</em> sell.</p>
+      <div class="prose"><p>The takeaway: good design here wasn't about making the site look premium. It was about understanding how the business actually sells, and making both halves of it work for the person buying. That's the kind of problem I want to keep solving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sg-next" aria-label="Next case study">
+  <div class="sg-in">
+    <div class="sg-file sg-otis">
+      <a class="sg-tab" href="../otis/index.html" tabindex="-1" aria-hidden="true"><span class="sg-n">( 01 )</span> Next file</a>
+      <a class="sg-sheet" href="../otis/index.html"><span><span class="sg-k">Otis ONE View · field service</span><span class="sg-t">Fixing elevators <em>remotely</em>, so fewer problems need a trip</span></span><span class="sg-go" aria-hidden="true">→</span></a>
+    </div>
+    <a class="sg-all" href="../index.html#work">← All work</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span class="mono">Sleepwell · 2026</span><a class="mono" href="#brief">Back to the start ↑</a></div>
+</footer>
+
+<script>
+(function(){
+  // decisions table
+  var dec=[
+    ['Products showed up on the 9th scroll','What did the shopper come here to do?','Products by the 2nd scroll'],
+    ['The brief said push stores; the D2C team worried','Would that cost online sales?','“Why shop in store” next to “Why shop online”'],
+    ['Names like “Cozy & Snug” meant nothing','How do you find a mattress without its name?','Need tags and the selector up front'],
+    ['The CMO wanted a 3D store on every screen','What would it cost someone on a phone?','Proper store entry points instead'],
+    ['Three brand guidelines pulled apart','Who would we lose chasing only the young?','“A sleep tech brand for all”']
+  ];
+  var esc=function(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  document.getElementById('dec').innerHTML=dec.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
+  document.querySelectorAll('table.stack').forEach(function(t){var h=[].map.call(t.rows[0].cells,function(c){return c.textContent});[].forEach.call(t.tBodies[0].rows,function(r){[].forEach.call(r.cells,function(c,i){c.setAttribute('data-l',h[i]||'')})})});
+
+  // draft notes toggle
+  var btn=document.getElementById('flagToggle');
+  function set(clean){document.body.classList.toggle('clean',clean);btn.textContent=clean?'Show draft notes':'Hide draft notes';btn.setAttribute('aria-pressed',String(clean));}
+  var saved=false;try{saved=localStorage.getItem('sw-clean')==='1'}catch(e){}
+  set(saved);
+  btn.addEventListener('click',function(){var c=!document.body.classList.contains('clean');set(c);try{localStorage.setItem('sw-clean',c?'1':'0')}catch(e){}});
+
+  // night clock
+  var bar=document.getElementById('progress'), clock=document.getElementById('clock');
+  var tEl=document.getElementById('ckTime'), pEl=document.getElementById('ckPhase'), hH=document.getElementById('ckH'), hM=document.getElementById('ckM'), arc=document.getElementById('ckArc');
+  function pt(deg,r){var a=(deg-90)*Math.PI/180;return (50+r*Math.cos(a)).toFixed(2)+' '+(50+r*Math.sin(a)).toFixed(2)}
+  var secs=[].slice.call(document.querySelectorAll('[data-stop]'));
+  var list=document.getElementById('ckStops')||document.createElement('ol');
+  secs.forEach(function(s){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.textContent=s.dataset.stop;b.title=s.dataset.name;b.setAttribute('aria-label',s.dataset.name);b.dataset.go=s.dataset.stop;
+    b.addEventListener('click',function(){s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+    li.appendChild(b);list.appendChild(li);
+  });
+  var btns=list.querySelectorAll('button');
+  function phase(m){ // minutes after 22:00
+    if(m<20)return'Lights out';if(m<90)return'Drifting off';if(m<180)return'Light sleep';if(m<300)return'Deep sleep';if(m<420)return'REM, dreaming';if(m<530)return'Waking up';return'Good morning';
+  }
+  function fmt(m){var t=(22*60+Math.round(m/5)*5)%(24*60);var h=Math.floor(t/60),mm=t%60;return(h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+  function tick(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=window.scrollY;
+    bar.style.width=(max>0?y/max*100:0)+'%';
+    var mid=window.innerHeight*.45, cur=0;
+    for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=mid)cur=i;}
+    var a=secs[cur], b=secs[cur+1], ta=+a.dataset.t, m=ta;
+    if(b){var ra=a.getBoundingClientRect(),f=Math.min(1,Math.max(0,(mid-ra.top)/Math.max(1,ra.height)));m=ta+f*(+b.dataset.t-ta);}
+    if(max>0&&y>=max-2)m=540;
+    clock.setAttribute('title',fmt(m)+' · '+phase(m));
+    clock.classList.toggle('day',m>=500);
+    var tm=22*60+m, hd=((tm/60)%12)*30, md=(tm%60)*6;hH.setAttribute('transform','rotate('+hd+' 50 50)');hM.setAttribute('transform','rotate('+md+' 50 50)');var sweep=m/2;arc.setAttribute('d',sweep<0.5?'':'M '+pt(300,40)+' A 40 40 0 '+(sweep>180?1:0)+' 1 '+pt(300+sweep,40));
+    btns.forEach(function(x,i){x.setAttribute('aria-current',String(i===cur))});
+  }
+  document.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+})();
+</script>
+
+<script>
+(function(){
+  // Brown noise: made in the browser, off until the reader turns it on, paused when the tab is hidden.
+  var btn=document.getElementById('noiseToggle'), label=btn.querySelector('.ns');
+  var ctx=null, gain=null, on=false;
+  function build(){
+    var A=window.AudioContext||window.webkitAudioContext; if(!A) return false;
+    ctx=new A();
+    var n=ctx.sampleRate*10, buf=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(var ch=0;ch<2;ch++){
+      var d=buf.getChannelData(ch), last=0;
+      for(var i=0;i<n;i++){ last=(last+0.02*(Math.random()*2-1))/1.02; d[i]=last*3.5; }
+      var drift=d[n-1]-d[0]; for(var j=0;j<n;j++) d[j]-=drift*j/(n-1); // seamless loop
+    }
+    var src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=600;
+    gain=ctx.createGain(); gain.gain.value=0.0001;
+    src.connect(lp).connect(gain).connect(ctx.destination); src.start();
+    return true;
+  }
+  function fade(to,sec){var t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(Math.max(gain.gain.value,0.0001),t);gain.gain.exponentialRampToValueAtTime(to,t+sec);}
+  function set(v){
+    on=v; btn.setAttribute('aria-pressed',String(on)); label.textContent=on?'on':'off';
+    if(on){ if(!ctx && !build()){ label.textContent='unavailable'; return; } ctx.resume(); fade(0.22,1.5); }
+    else if(ctx){ fade(0.0001,0.6); setTimeout(function(){ if(!on) ctx.suspend(); },700); }
+  }
+  btn.addEventListener('click',function(){ set(!on); });
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx||!on) return;
+    if(document.hidden){ ctx.suspend(); } else { ctx.resume(); }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // question nav: highlight the one in view
+  var links=[].slice.call(document.querySelectorAll('.qnav a'));
+  if(links.length){
+    var arts=links.map(function(l){return document.querySelector(l.getAttribute('href'))});
+    function spy(){var mid=innerHeight*.4,c=-1;arts.forEach(function(a,i){if(a&&a.getBoundingClientRect().top<=mid)c=i});links.forEach(function(l,i){l.setAttribute('aria-current',String(i===c))});}
+    document.addEventListener('scroll',spy,{passive:true});spy();
+  }
+
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)document.querySelectorAll('svg.il').forEach(function(s){try{s.pauseAnimations()}catch(e){}});
+})();
+</script>
+</body>
+</html>
